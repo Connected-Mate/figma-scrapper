@@ -2,9 +2,9 @@ Prompt 2 · FS — Figma Scrapper. Implement the selected Figma design in this p
 
 Read the current selection. If empty or ambiguous, ask me for the target before implementing it.
 
-Use fs_files and fs_context via MCP. Reuse an existing connection to this file. If MCP is unavailable, use the local FS 2.2.0 launcher.
+Use fs_files and fs_context via MCP. Reuse an existing connection to this file. If MCP is unavailable, use the local FS 2.2.1 launcher.
 
-Look for the launcher from prompt 1, the fs-figma MCP entry or Documents/FS-Figma-Scrapper/2.2.0/fs.mjs under my user profile. If missing, use Node.js 20+ and retrieve https://connected-mate.github.io/figma-scrapper/releases/2.2.0/fs.mjs as fs.mjs in its own folder. Verify its SHA-256 against https://connected-mate.github.io/figma-scrapper/releases/2.2.0/fs.sha256 before running it. Stop on mismatch. Preserve other versions. Keep the existing Figma plugin open.
+Look for the launcher from prompt 1, the fs-figma MCP entry or Documents/FS-Figma-Scrapper/2.2.1/fs.mjs under my user profile. If missing, use Node.js 20+ and retrieve https://connected-mate.github.io/figma-scrapper/releases/2.2.1/fs.mjs as fs.mjs in its own folder. Verify its SHA-256 against https://connected-mate.github.io/figma-scrapper/releases/2.2.1/fs.sha256 before running it. Stop on mismatch. Preserve other versions. Keep the existing Figma plugin open.
 
 For terminal access start with the following command from the launcher directory.
 

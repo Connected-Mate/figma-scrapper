@@ -2,9 +2,9 @@ Prompt 2 · FS — Figma Scrapper. Reproduis ma sélection Figma dans ce projet.
 
 Lis la sélection actuelle. Si elle est vide ou ambiguë, demande-moi la cible avant de coder.
 
-Commence par fs_files et fs_context en MCP. Réutilise la connexion active à ce fichier. Si MCP est indisponible, utilise le lanceur local FS 2.2.0.
+Commence par fs_files et fs_context en MCP. Réutilise la connexion active à ce fichier. Si MCP est indisponible, utilise le lanceur local FS 2.2.1.
 
-Retrouve le lanceur du prompt 1, de la configuration MCP fs-figma ou du chemin Documents/FS-Figma-Scrapper/2.2.0/fs.mjs dans mon profil. S’il manque, utilise Node.js 20 ou plus et récupère https://connected-mate.github.io/figma-scrapper/releases/2.2.0/fs.mjs sous le nom fs.mjs dans son propre dossier. Avant de le lancer, compare son SHA-256 à celui de https://connected-mate.github.io/figma-scrapper/releases/2.2.0/fs.sha256 et arrête-toi en cas de différence. Préserve les autres versions. Garde le plugin déjà ouvert.
+Retrouve le lanceur du prompt 1, de la configuration MCP fs-figma ou du chemin Documents/FS-Figma-Scrapper/2.2.1/fs.mjs dans mon profil. S’il manque, utilise Node.js 20 ou plus et récupère https://connected-mate.github.io/figma-scrapper/releases/2.2.1/fs.mjs sous le nom fs.mjs dans son propre dossier. Avant de le lancer, compare son SHA-256 à celui de https://connected-mate.github.io/figma-scrapper/releases/2.2.1/fs.sha256 et arrête-toi en cas de différence. Préserve les autres versions. Garde le plugin déjà ouvert.
 
 Si tu utilises le terminal, commence par cette commande depuis le dossier du lanceur.
 
