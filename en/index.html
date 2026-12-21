@@ -172,11 +172,11 @@
         <details><summary>What does the second prompt contain?</summary><p>The agent reads your selection directly from Figma, checks the target, retrieves the assets and compares its work with a fresh render. The website receives no design data.</p></details>
         <details><summary>Can I switch agents mid-task?</summary><p>Yes. Copy prompt 2 from this page and give it to another agent on the same computer. It can locate the launcher and reuse the connection. With the same output folder it can find previous batches and resume the one that matches your selection.</p></details>
         <details><summary>What about large designs?</summary><p>The agent inspects one frame at a time and downloads four assets per batch by default. FS records each successful transfer locally. After an interruption the agent resumes by job name. It can also refresh only the layers that changed.</p></details>
-        <details><summary>What can my agent read or change?</summary><p>A connection lets processes under your local account read the whole file. The design is read-only. Optional framing allows viewport and selection changes. Your agent may send requested data to its model provider. Click Déconnecter in FS to end access.</p></details>
+        <details><summary>What can my agent read or change?</summary><p>A connection lets processes under your local account read the whole file. The design is read-only. “Allow viewport control” lets your agent zoom, select layers and change pages. Your agent may send requested data to its model provider. Click “Disconnect” in FS to end access.</p></details>
         <details><summary>How does comparison work?</summary><p>The agent supplies a PNG of its implementation or another layer. FS renders the reference again, highlights changed pixels in pink and marks missing areas in orange. Clients without a shared drive can send their PNG with <code>againstPng</code>.</p></details>
         <details><summary>How do I reconnect a file?</summary><p>Open FS in your file. It connects automatically when the local bridge is running and retries after a network interruption. If you clicked “Disconnect”, select “Reconnect this file”. Choose FR or EN to switch the whole panel.</p></details>
         <details id="tech"><summary>Where are the technical files?</summary>
-          <p>The standalone launcher includes the plugin, MCP tools and guide. It requires Node.js 20 or later. Run <code>node fs.mjs setup</code> to prepare the manifest and start the local bridge.</p>
+          <p>The standalone launcher includes the plugin, MCP tools and guide. It requires Node.js 20 or later. Run <code>node fs.mjs setup --lang en</code> to prepare the manifest and start the local bridge.</p>
           <p class="files"><a href="../fs.mjs" download="fs.mjs">fs.mjs</a><a href="../fs.sha256">SHA-256</a><a href="installation.txt">Prompt 1</a><a href="agents.md">Agent guide</a><a href="https://github.com/Connected-Mate/figma-scrapper">GitHub</a></p>
         </details>
       </div>
@@ -185,7 +185,7 @@
   <footer><div class="wrap"><a href="#accueil" class="brand" aria-label="Back to top"><img src="../assets/fs.svg" width="82" height="46" alt="FS"></a><span>FS — Figma Scrapper · v2.2.1</span><a href="#accueil">Back to top</a></div></footer>
   <div id="toast" class="toast" role="status" aria-live="polite" hidden></div>
   <dialog id="reader" aria-labelledby="reader-title">
-    <form method="dialog"><h3 id="reader-title">Setup prompt</h3><button value="close" aria-label="Close">×</button></form>
+    <form method="dialog"><h3 id="reader-title">Setup prompt</h3><a id="reader-language" href="../#prompt-1" lang="fr" hreflang="fr" aria-label="Lire ce prompt en français">FR</a><button value="close" aria-label="Close">×</button></form>
     <p id="reader-note"></p>
     <textarea id="prompt-text" readonly spellcheck="false" aria-labelledby="reader-title"></textarea>
     <div class="step-actions"><button class="button" id="copy-in-reader"><svg aria-hidden="true"><use href="#copy"/></svg><span>Copy prompt 1</span></button><button id="select-all" class="read">Select all</button></div>

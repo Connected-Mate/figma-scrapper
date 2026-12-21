@@ -308,6 +308,10 @@ h1,h2{letter-spacing:-.03em}
 dialog{padding:clamp(1rem,3.8vw,2.1rem);background:var(--cream);color:var(--ink);width:min(92vw,730px);border:0;border-radius:20px;box-shadow:0 28px 80px #0005}
 dialog::backdrop{background:#020b0ed9}
 dialog form{display:flex;align-items:center;justify-content:space-between;gap:1em}
+dialog form h3{min-width:0;overflow-wrap:anywhere}
+#reader-language{flex:none;display:inline-grid;place-items:center;min-width:42px;height:40px;padding:0 10px;margin-left:auto;border-radius:20px;border:1px solid #06151950;font:500 .9rem var(--mono);color:var(--ink)}
+#reader-language:hover{background:var(--yellow)}
+@media(max-width:500px){dialog form{gap:8px}dialog form h3{font-size:1.26rem;line-height:1.18}}
 dialog form button{border:1px solid #06151950;border-radius:50%;width:40px;height:40px;line-height:1;font-size:1.5rem;flex:none}
 dialog p{margin:12px 0;font-size:1.06rem}
 dialog textarea{display:block;width:100%;height:min(47dvh,460px);min-height:130px;padding:1rem 1.2rem;border:1px solid #2e444733;background:#fffdf9;font:500 1rem/1.5 Space,sans-serif;color:var(--ink);resize:vertical;border-radius:12px}

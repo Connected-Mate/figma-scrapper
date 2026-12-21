@@ -72,6 +72,7 @@ function read(first,manual=false){
     ?t('La copie automatique est bloquée. Utilise ⌘ C sur Mac ou Ctrl C sur Windows.','Automatic copying is blocked. Use ⌘ C on Mac or Ctrl C on Windows.')
     :first?t('Colle-le dans ton agent de code sur cet ordinateur.','Paste it into your coding agent on this computer.')
           :t('Sélectionne une frame dans Figma et laisse FS ouvert pendant le travail.','Select a frame in Figma and keep FS open while the agent works.')
+  select('#reader-language').hash=first?'prompt-1':'prompt-2'
   box.value=first?install:sample
   box.scrollTop=0
   const readerCopy=select('#copy-in-reader')
@@ -119,3 +120,23 @@ async function copy(button,first=true) {
 document.querySelectorAll('[data-install]').forEach(button=>button.onclick=()=>copy(button))
 document.querySelectorAll('[data-work]').forEach(button=>button.onclick=()=>copy(button,false))
 if(location.hash==='#tech')select('#tech').open=true
+// Switching languages from the reader opens the same step on the translated page.
+function openTranslatedPrompt(){
+  if(!['#prompt-1','#prompt-2'].includes(location.hash))return
+  const first=location.hash==='#prompt-1'
+  const trigger=select(first?'[data-read="1"]':'[data-read="2"]')
+  trigger.focus({preventScroll:true})
+  read(first)
+}
+reader.addEventListener('close',()=>{
+  if(!['#prompt-1','#prompt-2'].includes(location.hash))return
+  const first=location.hash==='#prompt-1'
+  const trigger=select(first?'[data-read="1"]':'[data-read="2"]')
+  const target=first?'#installation':'#selection'
+  if(location.protocol==='https:'||location.protocol==='http:')history.replaceState(null,'',target)
+  else location.hash=target
+  trigger.focus({preventScroll:true})
+  trigger.scrollIntoView({block:'center',behavior:'instant'})
+})
+window.addEventListener('hashchange',openTranslatedPrompt)
+openTranslatedPrompt()

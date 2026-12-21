@@ -4,14 +4,14 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>FS — Figma Scrapper · Le pont entre ton agent et Figma</title>
-  <meta name="description" content="Deux prompts pour installer le pont FS, lire les calques Figma, récupérer les assets par lots et comparer le rendu du code à la maquette.">
+  <meta name="description" content="Deux prompts pour installer le pont FS, lire les calques Figma, récupérer les ressources par lots et comparer le rendu du code à la maquette.">
   <link rel="canonical" href="https://connected-mate.github.io/figma-scrapper/">
   <link rel="alternate" hreflang="fr" href="https://connected-mate.github.io/figma-scrapper/">
   <link rel="alternate" hreflang="en" href="https://connected-mate.github.io/figma-scrapper/en/">
   <link rel="alternate" hreflang="x-default" href="https://connected-mate.github.io/figma-scrapper/">
   <meta property="og:url" content="https://connected-mate.github.io/figma-scrapper/">
   <meta property="og:title" content="FS — Figma Scrapper · Le pont entre ton agent et Figma">
-  <meta property="og:description" content="Deux prompts pour installer le pont FS, lire les calques Figma, récupérer les assets par lots et comparer le rendu du code à la maquette.">
+  <meta property="og:description" content="Deux prompts pour installer le pont FS, lire les calques Figma, récupérer les ressources par lots et comparer le rendu du code à la maquette.">
   <meta property="og:locale" content="fr_FR">
   <meta property="og:type" content="website">
   <meta property="og:image" content="https://connected-mate.github.io/figma-scrapper/assets/fs-fr.jpg">
@@ -55,7 +55,7 @@
       <div class="copy">
         <div class="eyebrow"><span class="led"></span>Pont local<span class="slash">//</span> MCP + CLI</div>
         <h1>Figma<span class="stars" aria-hidden="true"></span><br>Scrapper</h1>
-        <p>Relie ton agent de code à Figma. Il lit ta sélection, récupère les assets par lots et compare son rendu à ta maquette.</p>
+        <p>Relie ton agent de code à Figma. Il lit ta sélection, récupère les ressources par lots et compare son rendu à ta maquette.</p>
         <div class="buttons">
           <button class="button" data-install><svg aria-hidden="true"><use href="#copy"/></svg><span>Copier le prompt 1</span></button>
           <a class="try" href="#demo"><svg aria-hidden="true"><use href="#play"/></svg>Tester la démo</a>
@@ -86,7 +86,7 @@
         <span><svg viewBox="0 0 32 32"><g stroke="currentColor" stroke-width="3" fill="none"><circle cx="16" cy="16" r="13"/><path d="M3 16h26M16 3C7 8 7 24 16 29 25 24 25 8 16 3Z"/></g></svg>Calques</span>
         <span><svg viewBox="0 0 32 32"><path d="M16 0q1 14 16 16-14 1-16 16Q14 18 0 16 14 14 16 0" fill="currentColor"/></svg>Variables</span>
         <span><svg viewBox="0 0 32 32"><path fill="currentColor" d="M16 0 23 7 16 14 9 7ZM25 9 32 16 25 23 18 16ZM7 9 14 16 7 23 0 16ZM16 18 23 25 16 32 9 25Z"/></svg>Composants</span>
-        <span><svg viewBox="0 0 32 32"><path d="M16 0v32M0 16h32M5 5l22 22m0-22L5 27" stroke="currentColor" stroke-width="6"/></svg>Assets par lots</span>
+        <span><svg viewBox="0 0 32 32"><path d="M16 0v32M0 16h32M5 5l22 22m0-22L5 27" stroke="currentColor" stroke-width="6"/></svg>Ressources par lots</span>
         <span><svg viewBox="0 0 32 32"><path fill="currentColor" d="M0 16 10 4l4 4-7 8 7 8-4 4Zm32 0L22 4l-4 4 7 8-7 8 4 4Z"/></svg>CSS</span>
         <span><svg viewBox="0 0 32 32"><g fill="none" stroke="currentColor" stroke-width="4"><circle cx="16" cy="16" r="13"/><circle cx="16" cy="16" r="6"/></g></svg>Comparaison PNG</span>
       </div>
@@ -171,7 +171,7 @@
         <details><summary>Mon agent peut-il tout faire seul&nbsp;?</summary><p>Avec un terminal et le contrôle de ton bureau, il peut installer les outils, importer FS dans Figma Desktop et vérifier le pont. Tu gardes la main sur les validations du système, la connexion au compte et le choix du fichier. Sans contrôle de l’écran, il te guide pour les derniers clics.</p></details>
         <details><summary>Que contient le deuxième prompt&nbsp;?</summary><p>L’agent lit ta sélection directement dans Figma. Il vérifie la cible, récupère les ressources utiles et compare son travail avec le rendu de référence. Le site ne reçoit aucun contenu de ta maquette.</p></details>
         <details><summary>Puis-je changer d’agent en cours de route&nbsp;?</summary><p>Oui. Copie le prompt 2 sur cette page et donne-le à un autre agent sur le même ordinateur. Il peut retrouver le lanceur et réutiliser la connexion. Avec le même dossier de sortie, il retrouve les lots commencés et peut reprendre celui qui correspond à ta sélection.</p></details>
-        <details><summary>Et si le fichier est trop lourd&nbsp;?</summary><p>L’agent explore une frame à la fois et récupère quatre assets par lot par défaut. FS enregistre chaque réussite dans un index local. Après une coupure, l’agent reprend le lot par son nom. Il peut aussi actualiser les seuls calques modifiés.</p></details>
+        <details><summary>Et si le fichier est trop lourd&nbsp;?</summary><p>L’agent explore une frame à la fois et récupère quatre ressources par lot par défaut. FS enregistre chaque réussite dans un index local. Après une coupure, l’agent reprend le lot par son nom. Il peut aussi actualiser les seuls calques modifiés.</p></details>
         <details><summary>Que peut voir ou modifier mon agent&nbsp;?</summary><p>Une connexion autorise les processus de ton compte local à lire le fichier entier. Le contenu de la maquette reste en lecture seule. Le cadrage facultatif permet de déplacer la vue et la sélection. Les données lues peuvent être transmises au fournisseur de ton agent. Clique sur Déconnecter dans FS pour fermer l’accès.</p></details>
         <details><summary>Comment fonctionne la comparaison&nbsp;?</summary><p>L’agent fournit une capture PNG du code ou un deuxième calque. FS relit la référence et signale les différences en rose et les zones manquantes en orange. Un client sans disque partagé peut envoyer son PNG avec <code>againstPng</code>.</p></details>
         <details><summary>Comment reconnecter un fichier&nbsp;?</summary><p>Ouvre FS dans ton fichier. Si le pont local tourne, la connexion est automatique. Après une coupure, FS réessaie tout seul. Après un clic sur « Déconnecter », utilise « Reconnecter ce fichier ». Choisis FR ou EN pour traduire le panneau entier.</p></details>
@@ -185,7 +185,7 @@
   <footer><div class="wrap"><a href="#accueil" class="brand" aria-label="Retour en haut"><img src="assets/fs.svg" width="82" height="46" alt="FS"></a><span>FS — Figma Scrapper · v2.2.1</span><a href="#accueil">Haut de page</a></div></footer>
   <div id="toast" class="toast" role="status" aria-live="polite" hidden></div>
   <dialog id="reader" aria-labelledby="reader-title">
-    <form method="dialog"><h3 id="reader-title">Prompt d’installation</h3><button value="close" aria-label="Fermer">×</button></form>
+    <form method="dialog"><h3 id="reader-title">Prompt d’installation</h3><a id="reader-language" href="en/#prompt-1" lang="en" hreflang="en" aria-label="Read this prompt in English">EN</a><button value="close" aria-label="Fermer">×</button></form>
     <p id="reader-note"></p>
     <textarea id="prompt-text" readonly spellcheck="false" aria-labelledby="reader-title"></textarea>
     <div class="step-actions"><button class="button" id="copy-in-reader"><svg aria-hidden="true"><use href="#copy"/></svg><span>Copier le prompt 1</span></button><button id="select-all" class="read">Tout sélectionner</button></div>
