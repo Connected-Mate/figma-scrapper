@@ -1,4 +1,8 @@
 'use strict'
+// Translated pages load with the matching build before restoring the share URL.
+if(/^https?:$/.test(location.protocol)&&/^\?fsrev=[0-9a-f]{12}$/.test(location.search)){
+  history.replaceState(history.state,'',location.pathname+location.hash)
+}
 const select = selector => document.querySelector(selector)
 const en = document.documentElement.lang === 'en'
 const t = (fr,english) => en ? english : fr
