@@ -17,6 +17,7 @@ a{color:inherit;text-decoration-thickness:1px;text-underline-offset:.2em}
 a:focus-visible{outline:3px solid #4693ff;outline-offset:6px}
 .wrap{width:min(1120px,88%);margin:0 auto}
 .intro{background:radial-gradient(ellipse at 75% 110%,#ff7b32 0,#bb4726 7%,transparent 29%),radial-gradient(ellipse at 82% 50%,#124748,transparent 58%),linear-gradient(130deg,#07151b,#0d292e);color:var(--cream);overflow:hidden}
+header{position:relative;z-index:2}
 header,nav,.brand,footer .wrap{display:flex;align-items:center}
 header,footer .wrap{justify-content:space-between;border-bottom:1px solid #c9dcd339;gap:12px;padding:24px 0}
 nav{gap:clamp(16px,2.4vw,36px);font-size:clamp(14px,1.3vw,17px)}
@@ -37,11 +38,11 @@ h3{font-size:clamp(21px,2vw,27px);line-height:1.16;letter-spacing:-.04em;margin-
 .button{display:inline-flex;align-items:center;gap:25px;padding:14px 23px;margin-top:27px;border-radius:13px;color:var(--ink);background:var(--yellow);font-size:17px;font-weight:700;letter-spacing:-.02em;box-shadow:0 4px #d69510,inset 0 2px #fff584}
 .button:hover,.lang:hover{background:#ffed44;color:var(--ink);text-decoration:none}
 .button span{font:400 22px/1 system-ui,sans-serif}
-.art{position:relative;isolation:isolate;width:100%;margin-block:-30px}
+.art{pointer-events:none;position:relative;isolation:isolate;width:100%;margin-block:-30px}
 .art:before,.art:after{content:"";position:absolute;z-index:-1}
 .art:before{border:clamp(28px,4vw,58px) solid #ff4721;border-radius:50%;aspect-ratio:1;width:52%;left:10%;bottom:1%}
 .art:after{width:62%;aspect-ratio:1;background:var(--yellow);top:3%;right:-2%;transform:rotate(8deg);clip-path:polygon(50% 0,58% 33%,79% 9%,73% 37%,98% 26%,78% 50%,100% 63%,70% 65%,86% 93%,55% 78%,44% 100%,41% 68%,12% 93%,25% 60%,0 58%,22% 43%,3% 15%,32% 30%,27% 2%,46% 28%)}
-.device{width:88%;margin-left:auto;max-width:515px;filter:drop-shadow(-12px 22px 18px #01100f99)}
+.device{aspect-ratio:4/5;width:88%;margin-left:auto;max-width:515px;filter:drop-shadow(-12px 22px 18px #01100f99)}
 .glint{width:15%;position:absolute;top:17%;left:3%}
 .duo{align-items:start;padding-block:clamp(50px,7vw,105px);gap:9%;grid-template-columns:41fr 59fr}
 .steps{display:grid;gap:28px;position:relative}
