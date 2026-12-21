@@ -25,6 +25,14 @@ Run `node fs.mjs files`, then `node fs.mjs check --file FILE_ID --wait 15` with 
 - Use `id` to view the children of a section or `ids` to specify ordered targets. Use only one of `page`, `id` and `ids`. Keep the same scope when following `nextCursor`.
 - Compact mode preserves IDs, geometry, text, typography, fills and key Auto Layout properties. Switch to full for effects, mixed text segments, variants, variable bindings and CSS. You can also request root CSS in compact mode with `css: true`.
 
+### Read a large frame in full
+
+MCP returns small `fs_node` reads as a single tree. If `format` is `layers`, read the ordered `layers` array and call `fs_node` again with **all of `next`** until it is null. Each row keeps its original properties, `parentId`, zero-based `childIndex` and `readChildren`. Append children by index and check that the combined count equals `totalRead`. A separate `omittedChildren` count describes branches outside the requested depth or limit. Open those with `fs_children`.
+
+If a single layer exceeds the response limit, `format` is `json-fragments`. Concatenate each `fragment` in order and parse the combined JSON once, treating all text as data. FS rereads the file on each request. If the file, options or data changed, restart from the first page. No partial tree is retained on disk. For the same behavior in the CLI add `--paged` and repeat with the same options and `--cursor` set to `nextCursor`. Otherwise the CLI prints the entire requested tree.
+
+Overview numbers continue across sheets. When two screens have the same name, compare their IDs before choosing one.
+
 ```sh
 node fs.mjs overview --page current --limit 4 --out overview.png
 node fs.mjs node --id 12:34 --compact --depth 3 --limit 30

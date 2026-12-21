@@ -18,4 +18,6 @@ FS connects Figma Desktop to coding agents over MCP or the command line. Agents 
 
 FS grants read access to the chosen file. Changing the viewport is optional. The demo uses a sample file. This website receives no design data.
 
+[Démo vidéo](https://connected-mate.github.io/figma-scrapper/#demo) · [Video demo](https://connected-mate.github.io/figma-scrapper/en/#demo) · [Dry Gin by Michael Ramir C.](https://mixkit.co/free-stock-music/acid-jazz/) · [Mixkit license](https://mixkit.co/license/modal/musicFree/)
+
 [Guide MCP et terminal](agents.md) · [MCP and CLI guide](en/agents.md) · [SHA-256](fs.sha256) · [Agent licenses](licences-agent.txt) · [Plugin licenses](licences-plugin.txt)

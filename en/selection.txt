@@ -2,9 +2,9 @@ Prompt 2 · FS — Figma Scrapper. Implement the selected Figma design in this p
 
 Read the current selection. If empty or ambiguous, ask me for the target before implementing it.
 
-Use fs_files and fs_context via MCP. Reuse an existing connection to this file. If MCP is unavailable, use the local FS 2.2.1 launcher.
+Use fs_files and fs_context via MCP. Reuse an existing connection to this file. If MCP is unavailable, use the local FS 2.3.0 launcher.
 
-Look for the launcher from prompt 1, the fs-figma MCP entry or Documents/FS-Figma-Scrapper/2.2.1/fs.mjs under my user profile. If missing, use Node.js 20+ and retrieve https://connected-mate.github.io/figma-scrapper/releases/2.2.1/fs.mjs as fs.mjs in its own folder. Verify its SHA-256 against https://connected-mate.github.io/figma-scrapper/releases/2.2.1/fs.sha256 before running it. Stop on mismatch. Preserve other versions. Keep the existing Figma plugin open.
+Look for the launcher from prompt 1, the fs-figma MCP entry or Documents/FS-Figma-Scrapper/2.3.0/fs.mjs under my user profile. If missing, use Node.js 20+ and retrieve https://connected-mate.github.io/figma-scrapper/releases/2.3.0/fs.mjs as fs.mjs in its own folder. Verify its SHA-256 against https://connected-mate.github.io/figma-scrapper/releases/2.3.0/fs.sha256 before running it. Stop on mismatch. Preserve other versions. Keep the existing Figma plugin open.
 
 For terminal access start with the following command from the launcher directory.
 
@@ -12,7 +12,7 @@ node fs.mjs --lang en files
 
 Use guide --lang en for the full command list. If the bridge is offline, run node fs.mjs setup --lang en or call fs_connect. Open FS in the chosen file using Computer Use. It connects automatically. If paused, use “Reconnect this file”. Without desktop control ask me only to open FS in the right file. Check the file, page and target. After reconnection, look up the new fileId. Never substitute another file. Send file or --file with each request.
 
-Use fs_overview for a numbered view of several frames. Start with fs_node in compact mode, then inspect the relevant layers in full, fs_children and fs_preview. Follow nextCursor and omittedChildren. Read relevant variables, styles and components. Before downloading, request fs_context with jobs: true (CLI context --jobs). Pass nextJobCursor as cursor until null. Check the source, root and sampleIds before reusing a matching job in the same output folder. Do not mix lookalike files. Use fs_assets and fs_pull in batches of four. Follow next until complete and retry only failures. If paused, respect retryAfterMs and check Figma connectivity before resuming the job. Track changes with fs_changes and refresh affected resources.
+Use fs_overview for a numbered view of several frames. Start with fs_node in compact mode, then inspect the relevant layers in full, fs_children and fs_preview. When fs_node returns next, pass it to fs_node until null. Follow nextCursor and omittedChildren. Read relevant variables, styles and components. Before downloading, request fs_context with jobs: true (CLI context --jobs). Pass nextJobCursor as cursor until null. Check the source, root and sampleIds before reusing a matching job in the same output folder. Do not mix lookalike files. Use fs_assets and fs_pull in batches of four. Follow next until complete and retry only failures. If paused, respect retryAfterMs and check Figma connectivity before resuming the job. Track changes with fs_changes and refresh affected resources.
 
 Implement real components in the project using its conventions. Test them. Capture a PNG at the same size and scale as the reference. Call fs_compare with the relative path under fs_files.output or supply againstPng programmatically. Check the highlighted areas, fix the code and compare again against a fresh Figma render. Report the verified before and after results, tests and remaining gaps. Never invent measurements.
 

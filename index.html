@@ -21,8 +21,8 @@
   <meta name="theme-color" content="#09171a">
   <link rel="icon" href="assets/icon.svg" type="image/svg+xml">
   <link rel="preload" href="assets/fonts/anton-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="style.css?v=fe9cb6be9809">
-  <script defer src="site.js?v=fe9cb6be9809"></script>
+  <link rel="stylesheet" href="style.css?v=845f1119bc39">
+  <script defer src="site.js?v=845f1119bc39"></script>
 </head>
 <body>
   <svg class="defs" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
@@ -46,7 +46,7 @@
         <a href="#installation">Les prompts</a><a href="#demo">Démo</a><a href="#contenu">Agents</a><a href="#faq">FAQ</a>
       </nav>
       <div class="actions">
-        <a class="lang" href="en/?fsrev=fe9cb6be9809" lang="en" hreflang="en" aria-label="English">EN</a>
+        <a class="lang" href="en/?fsrev=845f1119bc39" lang="en" hreflang="en" aria-label="English">EN</a>
         <a class="nav-cta" href="#installation"><svg width="15" height="22" aria-hidden="true"><use href="#figma"/></svg>Installer FS</a>
         <button id="menu" aria-expanded="false" aria-controls="nav" aria-label="Menu"><i></i><i></i></button>
       </div>
@@ -153,21 +153,21 @@
         <div class="kicker"><b aria-hidden="true">✳</b> Démo vidéo <span> / 00:38</span></div>
         <h2 id="movie-title">FS en action.</h2>
       </div>
-      <a class="movie-lang" href="en/?fsrev=fe9cb6be9809#demo" lang="en" hreflang="en" aria-label="Watch this video in English">EN</a>
+      <a class="movie-lang" href="en/?fsrev=845f1119bc39#demo" lang="en" hreflang="en" aria-label="Watch this video in English">EN</a>
     </div>
     <div class="movie-screen">
       <video id="walkthrough" controls playsinline preload="none" width="1920" height="1080"
         poster="assets/video/fs-demo-fr.webp" aria-label="FS, de Figma au code sur la maquette de démonstration Arcade UI">
-        <source src="assets/video/fs-demo-fr.mp4" type="video/mp4">
-        <track kind="captions" label="Français" srclang="fr" src="assets/video/fs-demo-fr.vtt">
-        <track kind="captions" label="English" srclang="en" src="assets/video/fs-demo-en.vtt">
-        <a href="assets/video/fs-demo-fr.mp4">Voir la vidéo MP4</a>
+        <source src="assets/video/fs-demo-fr.mp4?v=845f1119bc39" type="video/mp4">
+        <track kind="captions" label="Français" srclang="fr" src="assets/video/fs-demo-fr.vtt?v=845f1119bc39">
+        <track kind="captions" label="English" srclang="en" src="assets/video/fs-demo-en.vtt?v=845f1119bc39">
+        <a href="assets/video/fs-demo-fr.mp4?v=845f1119bc39">Voir la vidéo MP4</a>
       </video>
       <button class="movie-go" type="button" aria-controls="walkthrough" aria-label="Lire la vidéo de démonstration" hidden>
         <svg aria-hidden="true" viewBox="0 0 42 46"><path d="M5 5Q5 0 10 3L39 20Q44 23 39 26L10 43Q5 46 5 41Z" fill="currentColor"/></svg>
       </button>
     </div>
-    <p class="movie-warning" role="status" hidden>La lecture intégrée est indisponible. <a href="assets/video/fs-demo-fr.mp4">Ouvrir la vidéo MP4</a></p>
+    <p class="movie-warning" role="status" hidden>La lecture intégrée est indisponible. <a href="assets/video/fs-demo-fr.mp4?v=845f1119bc39">Ouvrir la vidéo MP4</a></p>
     <div class="movie-steps" role="group" aria-label="Chapitres de la vidéo">
       <button type="button" data-seconds="4"><span>00:04</span>Connexion</button>
       <button type="button" data-seconds="10"><span>00:10</span>Sélection</button>
@@ -181,6 +181,7 @@
         <p>La démo utilise le fichier fictif Arcade UI. Le premier prompt demande à un agent local d’installer FS dans Figma Desktop. Le panneau confirme la connexion en lecture seule.</p>
         <p>Après sélection de la carte de score, le deuxième prompt demande à l’agent de lire ses calques. La carte mesure 208 × 110 px, avec une marge intérieure gauche de 20 px. L’agent récupère huit icônes SVG en deux lots de quatre.</p>
         <p>Le code utilise une marge de 32 px. La comparaison à l’échelle 2× signale les écarts en rose. L’agent ramène la marge à 20 px, puis compare les rendus à nouveau. Sur cet exemple, il ne reste aucun pixel différent.</p>
+        <p>Musique · <a href="https://mixkit.co/free-stock-music/acid-jazz/" target="_blank" rel="noopener noreferrer">Dry Gin</a> de Michael Ramir C. · <a href="https://mixkit.co/license/modal/musicFree/" target="_blank" rel="noopener noreferrer">Licence Mixkit</a></p>
       </details>
       <a class="under" href="#essai">Tester la démo interactive <span aria-hidden="true">↓</span></a>
     </div>
@@ -195,7 +196,7 @@
     </div>
     <div class="demo-wrap">
       <div class="window">
-        <iframe src="demo.html?v=fe9cb6be9809" title="Démo interactive du pont FS sur Arcade UI" loading="lazy" width="408" height="624"></iframe>
+        <iframe src="demo.html?v=845f1119bc39" title="Démo interactive du pont FS sur Arcade UI" loading="lazy" width="408" height="624"></iframe>
       </div>
     </div>
   </section>
@@ -220,23 +221,23 @@
       </div>
     </div>
   </section>
-  <footer><div class="wrap"><a href="#accueil" class="brand" aria-label="Retour en haut"><img src="assets/fs.svg" width="82" height="46" alt="FS"></a><span>FS — Figma Scrapper · v2.2.1</span><a href="#accueil">Haut de page</a></div></footer>
+  <footer><div class="wrap"><a href="#accueil" class="brand" aria-label="Retour en haut"><img src="assets/fs.svg" width="82" height="46" alt="FS"></a><span>FS — Figma Scrapper · v2.3.0</span><a href="#accueil">Haut de page</a></div></footer>
   <div id="toast" class="toast" role="status" aria-live="polite" hidden></div>
   <dialog id="reader" aria-labelledby="reader-title">
-    <form method="dialog"><h3 id="reader-title">Prompt d’installation</h3><a id="reader-language" href="en/?fsrev=fe9cb6be9809#prompt-1" lang="en" hreflang="en" aria-label="Read this prompt in English">EN</a><button value="close" aria-label="Fermer">×</button></form>
+    <form method="dialog"><h3 id="reader-title">Prompt d’installation</h3><a id="reader-language" href="en/?fsrev=845f1119bc39#prompt-1" lang="en" hreflang="en" aria-label="Read this prompt in English">EN</a><button value="close" aria-label="Fermer">×</button></form>
     <p id="reader-note"></p>
     <textarea id="prompt-text" readonly spellcheck="false" aria-labelledby="reader-title"></textarea>
     <div class="step-actions"><button class="button" id="copy-in-reader"><svg aria-hidden="true"><use href="#copy"/></svg><span>Copier le prompt 1</span></button><button id="select-all" class="read">Tout sélectionner</button></div>
   </dialog>
-  <template id="prompt-one">Prompt 1 · Installe FS — Figma Scrapper 2.2.1 sur cet ordinateur et connecte mon fichier Figma Design. Fais toi-même les opérations avec le terminal local et Computer Use. Vérifie que le plugin répond réellement. À cette étape, ne modifie ni la maquette ni le code du projet.
+  <template id="prompt-one">Prompt 1 · Installe FS — Figma Scrapper 2.3.0 sur cet ordinateur et connecte mon fichier Figma Design. Fais toi-même les opérations avec le terminal local et Computer Use. Vérifie que le plugin répond réellement. À cette étape, ne modifie ni la maquette ni le code du projet.
 
 1. Utilise le fichier que je t’ai indiqué ou le fichier Design actif si la cible est claire. Si nécessaire, demande-moi lequel ouvrir. Vérifie Node.js 20 ou plus et Figma Desktop sur macOS ou Windows. Installe ce qui manque depuis https://nodejs.org/ et https://www.figma.com/downloads/ avec les méthodes autorisées. Ouvre Figma Desktop. Laisse-moi gérer la connexion au compte et les validations du système.
 
-2. Utilise un dossier local durable, de préférence Documents/FS-Figma-Scrapper/2.2.1 dans mon profil. Récupère le lanceur autonome fs.mjs par HTTPS à cette adresse. Réutilise une copie identique si elle existe. Préserve les fichiers différents ou modifiés. Avant toute exécution, vérifie que le SHA-256 correspond exactement à la valeur ci-dessous. Arrête-toi si elle diffère.
+2. Utilise un dossier local durable, de préférence Documents/FS-Figma-Scrapper/2.3.0 dans mon profil. Récupère le lanceur autonome fs.mjs par HTTPS à cette adresse. Réutilise une copie identique si elle existe. Préserve les fichiers différents ou modifiés. Avant toute exécution, vérifie que le SHA-256 correspond exactement à la valeur ci-dessous. Arrête-toi si elle diffère.
 
-https://connected-mate.github.io/figma-scrapper/releases/2.2.1/fs.mjs
+https://connected-mate.github.io/figma-scrapper/releases/2.3.0/fs.mjs
 
-SHA-256  c50b5a592e54f44b30d6eb6ef59bb12e30313c9462d08ee9489d31f33bfa5049
+SHA-256  2afa0221a5e580b4d60df1c877e4465832477429d54a718ba8c7173189b7598e
 
 3. Depuis ce dossier, lance node fs.mjs setup. Il extrait le plugin et lance ou rejoint le pont local. Lis les chemins absolus manifest et launcher dans le JSON. Garde le dossier du plugin sur cette machine. Si les processus en arrière-plan sont indisponibles, laisse node fs.mjs start actif dans une seconde session de terminal. Retiens le chemin du lanceur pour le prompt 2.
 
@@ -244,15 +245,15 @@ SHA-256  c50b5a592e54f44b30d6eb6ef59bb12e30313c9462d08ee9489d31f33bfa5049
 
 5. Avec Computer Use, dans le fichier Design choisi sur Figma Desktop, ouvre Plugins &gt; Development &gt; Import plugin from manifest… puis choisis le manifeste renvoyé par setup. Sur Mac, saisis son chemin complet via Cmd+Maj+G dans le sélecteur. Si cette version est déjà installée, réutilise-la. Lance FS — Figma Scrapper depuis Development. Conserve la sélection.
 
-6. Je t’autorise à connecter ce fichier en lecture locale à FS. Si ce fichier précis est déjà connecté, conserve sa session et passe à la vérification. FS se connecte automatiquement au lancement. Choisis FR dans le panneau. Si la connexion a été suspendue, clique sur « Reconnecter ce fichier ». Laisse le cadrage désactivé. Exécute node fs.mjs files puis node fs.mjs check --file FILE_ID --wait 15 en remplaçant FILE_ID par le véritable fileId. Vérifie ok=true et la version 2.2.1. Garde le plugin et le pont ouverts.
+6. Je t’autorise à connecter ce fichier en lecture locale à FS. Si ce fichier précis est déjà connecté, conserve sa session et passe à la vérification. FS se connecte automatiquement au lancement. Choisis FR dans le panneau. Si la connexion a été suspendue, clique sur « Reconnecter ce fichier ». Laisse le cadrage désactivé. Exécute node fs.mjs files puis node fs.mjs check --file FILE_ID --wait 15 en remplaçant FILE_ID par le véritable fileId. Vérifie ok=true et la version 2.3.0. Garde le plugin et le pont ouverts.
 
 Si tu ne peux pas piloter le bureau, termine toutes les étapes accessibles et donne-moi uniquement les clics restants avec le chemin du manifeste. Vérifie ensuite la connexion. Invite-moi à sélectionner une frame et à te donner le prompt 2 depuis https://connected-mate.github.io/figma-scrapper/#selection ou node fs.mjs prompt. Attends ma demande avant de coder.</template><template id="prompt-two">Prompt 2 · FS — Figma Scrapper. Reproduis ma sélection Figma dans ce projet. Prends en charge la lecture, le développement, les tests et les corrections visuelles. Garde la maquette en lecture seule.
 
 Lis la sélection actuelle. Si elle est vide ou ambiguë, demande-moi la cible avant de coder.
 
-Commence par fs_files et fs_context en MCP. Réutilise la connexion active à ce fichier. Si MCP est indisponible, utilise le lanceur local FS 2.2.1.
+Commence par fs_files et fs_context en MCP. Réutilise la connexion active à ce fichier. Si MCP est indisponible, utilise le lanceur local FS 2.3.0.
 
-Retrouve le lanceur du prompt 1, de la configuration MCP fs-figma ou du chemin Documents/FS-Figma-Scrapper/2.2.1/fs.mjs dans mon profil. S’il manque, utilise Node.js 20 ou plus et récupère https://connected-mate.github.io/figma-scrapper/releases/2.2.1/fs.mjs sous le nom fs.mjs dans son propre dossier. Avant de le lancer, compare son SHA-256 à celui de https://connected-mate.github.io/figma-scrapper/releases/2.2.1/fs.sha256 et arrête-toi en cas de différence. Préserve les autres versions. Garde le plugin déjà ouvert.
+Retrouve le lanceur du prompt 1, de la configuration MCP fs-figma ou du chemin Documents/FS-Figma-Scrapper/2.3.0/fs.mjs dans mon profil. S’il manque, utilise Node.js 20 ou plus et récupère https://connected-mate.github.io/figma-scrapper/releases/2.3.0/fs.mjs sous le nom fs.mjs dans son propre dossier. Avant de le lancer, compare son SHA-256 à celui de https://connected-mate.github.io/figma-scrapper/releases/2.3.0/fs.sha256 et arrête-toi en cas de différence. Préserve les autres versions. Garde le plugin déjà ouvert.
 
 Si tu utilises le terminal, commence par cette commande depuis le dossier du lanceur.
 
@@ -260,7 +261,7 @@ node fs.mjs files
 
 La commande guide donne toute la procédure. Si le pont est arrêté ou le fichier déconnecté, utilise node fs.mjs setup ou fs_connect. Avec Computer Use, ouvre FS dans le fichier demandé. La connexion est automatique. Si elle est suspendue, clique sur « Reconnecter ce fichier ». Sans contrôle du bureau, demande-moi uniquement d’ouvrir FS dans le bon fichier. Vérifie le fichier, la page et la cible. Après reconnexion, relève le nouveau fileId. Ne substitue jamais un autre fichier. Passe file ou --file à chaque appel.
 
-Utilise fs_overview pour voir plusieurs écrans numérotés. Commence par fs_node en mode compact. Approfondis les calques utiles en mode complet, avec fs_children et fs_preview. Suis nextCursor et omittedChildren. Lis les variables, styles et composants utiles. Avant le transfert, demande fs_context avec jobs: true (en terminal, context --jobs). Passe nextJobCursor à cursor jusqu’à la fin. Vérifie la source, root et sampleIds avant de reprendre un lot dans le même dossier de sortie. Ne confonds pas les fichiers homonymes. Utilise fs_assets puis fs_pull par lots de quatre. Suis next jusqu’à complete, relance uniquement les échecs. Lorsque paused vaut true, respecte retryAfterMs et vérifie la connexion de Figma avant de reprendre. Utilise fs_changes pour actualiser les ressources modifiées.
+Utilise fs_overview pour voir plusieurs écrans numérotés. Commence par fs_node en mode compact. Approfondis les calques utiles en mode complet, avec fs_children et fs_preview. Si fs_node renvoie next, rappelle fs_node avec ces paramètres jusqu’à null. Suis nextCursor et omittedChildren. Lis les variables, styles et composants utiles. Avant le transfert, demande fs_context avec jobs: true (en terminal, context --jobs). Passe nextJobCursor à cursor jusqu’à la fin. Vérifie la source, root et sampleIds avant de reprendre un lot dans le même dossier de sortie. Ne confonds pas les fichiers homonymes. Utilise fs_assets puis fs_pull par lots de quatre. Suis next jusqu’à complete, relance uniquement les échecs. Lorsque paused vaut true, respecte retryAfterMs et vérifie la connexion de Figma avant de reprendre. Utilise fs_changes pour actualiser les ressources modifiées.
 
 Implémente de vrais composants en respectant le projet. Teste-les. Capture le rendu du code en PNG aux mêmes dimensions et à la même échelle que la référence. Utilise fs_compare avec le chemin relatif dans le dossier output fourni par fs_files ou transmets againstPng par programme. Examine les zones signalées, corrige le code, relis Figma et compare à nouveau. Donne les mesures vérifiées avant et après, les tests et les écarts restants. Ne fabrique aucune mesure.
 

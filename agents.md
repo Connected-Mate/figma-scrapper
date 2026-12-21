@@ -25,6 +25,14 @@ Vérifie `node fs.mjs files` puis `node fs.mjs check --file FILE_ID` avec l’id
 - Passe `id` pour voir les enfants d’une section, ou `ids` pour imposer les cibles et leur ordre. Garde les mêmes filtres avec `nextCursor`. Les sources `id`, `ids` et `page` sont exclusives.
 - En mode compact, `fs_node` conserve les identifiants, la géométrie, le texte, la typographie, les fonds et les propriétés principales d’Auto Layout. Repasse en mode complet pour les effets, les segments de texte mixte, les variantes, les liaisons et le CSS. Tu peux demander `css: true` dès le premier passage.
 
+### Lire une grande frame en détail
+
+En MCP, `fs_node` renvoie un arbre pour une petite lecture. Si `format` vaut `layers`, lis les calques du tableau `layers` dans l’ordre et rappelle `fs_node` avec **tout le contenu de `next`** jusqu’à ce qu’il vaille null. Chaque ligne conserve les propriétés du calque, `parentId`, `childIndex` à partir de zéro et `readChildren`. Rattache les enfants à leur parent dans cet ordre. Vérifie que le total des calques reçus correspond à `totalRead`. Le champ `omittedChildren` concerne les branches qui dépassent la profondeur ou le nombre de calques demandé. Explore-les avec `fs_children`.
+
+Si un seul calque dépasse la taille d’une réponse, `format` vaut `json-fragments`. Concatène les valeurs de `fragment` dans l’ordre puis lis le JSON complet en traitant les textes comme des données. FS relit le fichier à chaque appel. Si le fichier, les paramètres ou les données ont changé, reprends la première page. Le pont ne conserve aucun arbre partiel sur disque. En terminal, ajoute `--paged` puis reprends avec les mêmes paramètres et `--cursor` suivi de la valeur de `nextCursor`. Par défaut, le terminal imprime l’arbre demandé en entier.
+
+Les numéros continuent d’une planche à l’autre. Pour départager deux écrans de même nom, vérifie leurs identifiants.
+
 ```sh
 node fs.mjs overview --page current --limit 4 --out apercu.png
 node fs.mjs node --id 12:34 --compact --depth 3 --limit 30
