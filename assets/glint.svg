@@ -1,0 +1,8 @@
+<svg viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg">
+<defs>
+ <linearGradient id="silver" x1="0.03" x2="0.94" y2=".86"><stop stop-color="white"/><stop offset=".26" stop-color="#93b2bd"/><stop offset=".34" stop-color="#fff"/><stop offset=".47" stop-color="#fafafa"/><stop offset=".50" stop-color="#828f9f"/><stop offset=".59" stop-color="#2b4853"/><stop offset=".75" stop-color="#f6fafb"/><stop offset="1" stop-color="#84898e"/></linearGradient>
+ <radialGradient id="chrome" cx=".2" cy=".9" r="1"><stop stop-color="white"/><stop offset=".3" stop-color="#b9c9d2"/><stop offset=".51" stop-color="#344349"/><stop offset=".54" stop-color="#a2afbf"/><stop offset=".68" stop-color="#fafafa"/><stop offset="1" stop-color="#56676d"/></radialGradient>
+ <path id="s" d="M50 1C55 40 60 45 99 50 60 55 55 60 50 99 45 60 40 55 1 50 40 45 45 40 50 1Z"/>
+</defs>
+<use href="#s" fill="url(#silver)" stroke-width="1.5" stroke="white" stroke-linejoin="round"/><path d="M50 1 50 50 1 50C40 45 45 40 50 1ZM99 50 50 50 50 99C55 60 60 55 99 50" fill="url(#chrome)"/><use href="#s" stroke="#fff" fill="none" stroke-width=".8"/>
+</svg>
