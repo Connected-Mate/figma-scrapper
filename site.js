@@ -22,8 +22,8 @@ repeat.setAttribute('aria-hidden', 'true')
 roll.append(repeat)
 const agents={
   codex: {
-    info:t('Colle le prompt 1 dans Codex sur ton ordinateur. Avec Computer Use, il peut ouvrir Figma Desktop, importer FS et vérifier la connexion. Il peut aussi enregistrer les 17 outils MCP pour tes prochaines sessions.','Paste prompt 1 into Codex on your computer. With Computer Use it can launch Figma Desktop, import FS and verify the connection. It can also register the 17 MCP tools for future sessions.'),
-    code:'fs_files   fs_context   fs_node\nfs_assets  fs_pull      fs_preview\nfs_compare              fs_changes',
+    info:t('Colle le prompt 1 dans Codex sur ton ordinateur. Avec Computer Use, il peut ouvrir Figma Desktop, importer FS et vérifier la connexion. Il peut aussi enregistrer les 18 outils MCP pour tes prochaines sessions.','Paste prompt 1 into Codex on your computer. With Computer Use it can launch Figma Desktop, import FS and verify the connection. It can also register the 18 MCP tools for future sessions.'),
+    code:'fs_files   fs_context   fs_node\nfs_assets  fs_pull      fs_preview\nfs_compare fs_overview  fs_changes',
     label:'Codex · MCP + CLI',
     url:'https://developers.openai.com/codex/mcp/'
   },
@@ -40,8 +40,8 @@ const agents={
     url:'https://developers.openai.com/apps-sdk/deploy/connect-chatgpt/'
   },
   cli:{
-    info:t('Un agent avec terminal local peut installer le pont et utiliser toutes les commandes sans configuration MCP. Avec accès au bureau, il peut également importer le plugin et saisir le code pour toi.','An agent with a local terminal can install the bridge and use the commands without configuring MCP. With desktop access it can also import the plugin and enter the code for you.'),
-    code:'node fs.mjs setup\nnode fs.mjs check\nnode fs.mjs guide',
+    info:t('Un agent avec terminal local peut installer le pont et utiliser toutes les commandes sans configuration MCP. Avec accès au bureau, il peut également importer le plugin et vérifier la connexion automatique.','An agent with a local terminal can install the bridge and use the commands without configuring MCP. With desktop access it can also import the plugin and verify the automatic connection.'),
+    code:t('node fs.mjs setup\nnode fs.mjs check\nnode fs.mjs guide','node fs.mjs setup --lang en\nnode fs.mjs check --lang en\nnode fs.mjs guide --lang en'),
     label:'Node.js 20+ · CLI'
   }
 }
@@ -67,15 +67,18 @@ const toast=select('#toast')
 let notifyTimer
 const labelTimer=new WeakMap()
 function read(first,manual=false){
-  select('#reader-title').textContent=first?t('Prompt 1 · Installer FS','Prompt 1 · Install FS'):t('Prompt 2 · Exemple','Prompt 2 · Example')
+  select('#reader-title').textContent=first?t('Prompt 1 · Installer FS','Prompt 1 · Install FS'):t('Prompt 2 · Développer la sélection','Prompt 2 · Build the selection')
   select('#reader-note').textContent=manual
     ?t('La copie automatique est bloquée. Utilise ⌘ C sur Mac ou Ctrl C sur Windows.','Automatic copying is blocked. Use ⌘ C on Mac or Ctrl C on Windows.')
     :first?t('Colle-le dans ton agent de code sur cet ordinateur.','Paste it into your coding agent on this computer.')
-          :t('Dans Figma, le bouton « Copier le prompt 2 » ajoute ta session et ta sélection à ce texte.','In Figma, “Copy prompt 2” adds your session and current selection to this text.')
+          :t('Sélectionne une frame dans Figma et laisse FS ouvert pendant le travail.','Select a frame in Figma and keep FS open while the agent works.')
   box.value=first?install:sample
   box.scrollTop=0
-  select('#copy-in-reader').hidden=!first||manual
-  select('#select-all').hidden=!first
+  const readerCopy=select('#copy-in-reader')
+  readerCopy.hidden=manual
+  readerCopy.onclick=()=>copy(readerCopy,first)
+  readerCopy.querySelector('span').textContent=copyLabel(first)
+  select('#select-all').hidden=false
   if(!reader.open)reader.showModal()
   if(manual){box.focus();box.select()}
 }
@@ -86,28 +89,33 @@ reader.addEventListener('click',e=>{
   const area=reader.getBoundingClientRect()
   if(e.clientX<area.left||e.clientX>area.right||e.clientY<area.top||e.clientY>area.bottom)reader.close()
 })
-async function copy(button) {
+const copyLabel=first=>t('Copier le prompt ','Copy prompt ')+(first?'1':'2')
+async function copy(button,first=true) {
+  const prompt=first?install:sample
   let ok=false
-  try{await navigator.clipboard.writeText(install);ok=true}catch{
+  try{await navigator.clipboard.writeText(prompt);ok=true}catch{
     const area=document.createElement('textarea')
     area.readOnly=true
     area.style.cssText='position:fixed;top:0;left:0;opacity:0'
-    area.value=install
+    area.value=prompt
     ;(reader.open?reader:document.body).append(area)
     area.select()
     try{ok=document.execCommand('copy')}catch{}
     area.remove()
   }
-  if(!ok){read(true,true);return}
+  if(!ok){read(first,true);return}
   if(reader.open)reader.close()
+  if(button!==select('#copy-in-reader')){
   const label=button.querySelector('span')
   clearTimeout(labelTimer.get(button))
-  label.textContent=t('Prompt 1 copié !','Prompt 1 copied!')
-  labelTimer.set(button,setTimeout(()=>{label.textContent=t('Copier le prompt 1','Copy prompt 1')},2800))
+  label.textContent='Prompt '+(first?'1':'2')+t(' copié !',' copied!')
+  labelTimer.set(button,setTimeout(()=>{label.textContent=copyLabel(first)},2800))
+  }
   clearTimeout(notifyTimer)
-  toast.textContent=t('Prompt 1 copié. Colle-le dans ton agent local. Tu trouveras le prompt 2 dans Figma.','Prompt 1 copied. Paste it into your local agent. Find prompt 2 in Figma.')
+  toast.textContent=first?t('Prompt 1 copié. Colle-le dans ton agent local.','Prompt 1 copied. Paste it into your local agent.'):t('Prompt 2 copié. Garde ta sélection dans Figma et colle-le dans ton agent.','Prompt 2 copied. Keep your selection in Figma and paste it into your agent.')
   toast.hidden=false
   notifyTimer=setTimeout(()=>{toast.hidden=true},5500)
 }
 document.querySelectorAll('[data-install]').forEach(button=>button.onclick=()=>copy(button))
+document.querySelectorAll('[data-work]').forEach(button=>button.onclick=()=>copy(button,false))
 if(location.hash==='#tech')select('#tech').open=true

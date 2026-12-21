@@ -109,20 +109,23 @@
           <a class="read" href="installation.txt" data-read="1">Lire le prompt</a>
         </div>
       </div></li>
-      <li><div>
-        <div class="where">Dans le plugin Figma</div>
+      <li id="selection"><div>
+        <div class="where">Une fois connecté</div>
         <h3>Confie-lui ta sélection</h3>
-        <p>Sélectionne une frame, clique sur <strong>Copier le prompt 2</strong> dans FS et colle-le dans ton agent. Il récupère les ressources, code l’interface et la compare à Figma après chaque correction.</p>
-        <a class="read sample" href="selection.txt" data-read="2">Voir un exemple du prompt 2</a>
+        <p>Sélectionne une frame dans Figma et donne ce deuxième prompt à ton agent. Il lit la sélection en direct, récupère les ressources par lots et compare son rendu à Figma après chaque correction.</p>
+        <div class="step-actions">
+          <button class="button" data-work><svg aria-hidden="true"><use href="#copy"/></svg><span>Copier le prompt 2</span></button>
+          <a class="read" href="selection.txt" data-read="2">Lire le prompt</a>
+        </div>
       </div></li>
     </ol>
   </section>
   <section id="contenu">
     <div class="wrap section">
       <div class="pitch">
-        <div class="kicker"><b>✳</b> 17 outils MCP</div>
+        <div class="kicker"><b>✳</b> 18 outils MCP</div>
         <h2>Ton agent<br>aux manettes.</h2>
-        <p>Le pont reste sur ta machine. Un agent peut reprendre un lot interrompu et relire le même calque autant de fois que nécessaire.</p>
+        <p>Le pont reste sur ton ordinateur. Ton agent peut voir jusqu’à six écrans côte à côte, lire les calques en mode compact et reprendre un transfert interrompu.</p>
         <a class="under" href="#demo">Tester la comparaison</a>
       </div>
       <div class="preview">
@@ -166,60 +169,60 @@
       </div>
       <div class="questions">
         <details><summary>Mon agent peut-il tout faire seul&nbsp;?</summary><p>Avec un terminal et le contrôle de ton bureau, il peut installer les outils, importer FS dans Figma Desktop et vérifier le pont. Tu gardes la main sur les validations du système, la connexion au compte et le choix du fichier. Sans contrôle de l’écran, il te guide pour les derniers clics.</p></details>
-        <details><summary>Que contient le deuxième prompt&nbsp;?</summary><p>Le plugin ajoute l’identifiant du fichier connecté, la page et les identifiants de ta sélection, jusqu’à 32 calques. Il demande à l’agent de coder et de vérifier le résultat. Les six chiffres et les textes des calques restent hors du prompt.</p></details>
-        <details><summary>Puis-je changer d’agent en cours de route&nbsp;?</summary><p>Oui. Copie le prompt 2 dans FS et donne-le à un autre agent sur le même ordinateur. Il peut retrouver le lanceur et réutiliser la connexion. Avec le même dossier de sortie, il retrouve les lots commencés et peut reprendre celui qui correspond à ta sélection.</p></details>
+        <details><summary>Que contient le deuxième prompt&nbsp;?</summary><p>L’agent lit ta sélection directement dans Figma. Il vérifie la cible, récupère les ressources utiles et compare son travail avec le rendu de référence. Le site ne reçoit aucun contenu de ta maquette.</p></details>
+        <details><summary>Puis-je changer d’agent en cours de route&nbsp;?</summary><p>Oui. Copie le prompt 2 sur cette page et donne-le à un autre agent sur le même ordinateur. Il peut retrouver le lanceur et réutiliser la connexion. Avec le même dossier de sortie, il retrouve les lots commencés et peut reprendre celui qui correspond à ta sélection.</p></details>
         <details><summary>Et si le fichier est trop lourd&nbsp;?</summary><p>L’agent explore une frame à la fois et récupère quatre assets par lot par défaut. FS enregistre chaque réussite dans un index local. Après une coupure, l’agent reprend le lot par son nom. Il peut aussi actualiser les seuls calques modifiés.</p></details>
         <details><summary>Que peut voir ou modifier mon agent&nbsp;?</summary><p>Une connexion autorise les processus de ton compte local à lire le fichier entier. Le contenu de la maquette reste en lecture seule. Le cadrage facultatif permet de déplacer la vue et la sélection. Les données lues peuvent être transmises au fournisseur de ton agent. Clique sur Déconnecter dans FS pour fermer l’accès.</p></details>
         <details><summary>Comment fonctionne la comparaison&nbsp;?</summary><p>L’agent fournit une capture PNG du code ou un deuxième calque. FS relit la référence et signale les différences en rose et les zones manquantes en orange. Un client sans disque partagé peut envoyer son PNG avec <code>againstPng</code>.</p></details>
-        <details><summary>Comment reconnecter un fichier&nbsp;?</summary><p>Relance FS dans le fichier et donne le prompt 2 à ton agent. Il peut relancer le pont et saisir un nouveau code. Chaque code ouvre une seule session et reste valable cinq minutes.</p></details>
+        <details><summary>Comment reconnecter un fichier&nbsp;?</summary><p>Ouvre FS dans ton fichier. Si le pont local tourne, la connexion est automatique. Après une coupure, FS réessaie tout seul. Après un clic sur « Déconnecter », utilise « Reconnecter ce fichier ». Choisis FR ou EN pour traduire le panneau entier.</p></details>
         <details id="tech"><summary>Où sont les fichiers techniques&nbsp;?</summary>
           <p>Le lanceur autonome contient le plugin, les outils MCP et le guide. Il nécessite Node.js 20 ou plus. La commande <code>node fs.mjs setup</code> prépare le manifeste et ouvre le pont local.</p>
-          <p class="files"><a href="fs.mjs" download="fs.mjs">fs.mjs</a><a href="fs.sha256">SHA-256</a><a href="installation.txt">Prompt 1</a><a href="agents.md">Guide agent (FR)</a><a href="https://github.com/Connected-Mate/figma-scrapper">GitHub</a></p>
+          <p class="files"><a href="fs.mjs" download="fs.mjs">fs.mjs</a><a href="fs.sha256">SHA-256</a><a href="installation.txt">Prompt 1</a><a href="agents.md">Guide de l’agent</a><a href="https://github.com/Connected-Mate/figma-scrapper">GitHub</a></p>
         </details>
       </div>
     </div>
   </section>
-  <footer><div class="wrap"><a href="#accueil" class="brand" aria-label="Retour en haut"><img src="assets/fs.svg" width="82" height="46" alt="FS"></a><span>FS — Figma Scrapper · v2.1.1</span><a href="#accueil">Haut de page</a></div></footer>
+  <footer><div class="wrap"><a href="#accueil" class="brand" aria-label="Retour en haut"><img src="assets/fs.svg" width="82" height="46" alt="FS"></a><span>FS — Figma Scrapper · v2.2.0</span><a href="#accueil">Haut de page</a></div></footer>
   <div id="toast" class="toast" role="status" aria-live="polite" hidden></div>
   <dialog id="reader" aria-labelledby="reader-title">
     <form method="dialog"><h3 id="reader-title">Prompt d’installation</h3><button value="close" aria-label="Fermer">×</button></form>
     <p id="reader-note"></p>
     <textarea id="prompt-text" readonly spellcheck="false" aria-labelledby="reader-title"></textarea>
-    <div class="step-actions"><button class="button" id="copy-in-reader" data-install><svg aria-hidden="true"><use href="#copy"/></svg><span>Copier le prompt 1</span></button><button id="select-all" class="read">Tout sélectionner</button></div>
+    <div class="step-actions"><button class="button" id="copy-in-reader"><svg aria-hidden="true"><use href="#copy"/></svg><span>Copier le prompt 1</span></button><button id="select-all" class="read">Tout sélectionner</button></div>
   </dialog>
-  <template id="prompt-one">Prompt 1 · Installe FS — Figma Scrapper 2.1.1 sur cet ordinateur et connecte mon fichier Figma Design. Fais toi-même les opérations avec le terminal local et Computer Use. Vérifie que le plugin répond réellement. À cette étape, ne modifie ni la maquette ni le code du projet.
+  <template id="prompt-one">Prompt 1 · Installe FS — Figma Scrapper 2.2.0 sur cet ordinateur et connecte mon fichier Figma Design. Fais toi-même les opérations avec le terminal local et Computer Use. Vérifie que le plugin répond réellement. À cette étape, ne modifie ni la maquette ni le code du projet.
 
 1. Utilise le fichier que je t’ai indiqué ou le fichier Design actif si la cible est claire. Si nécessaire, demande-moi lequel ouvrir. Vérifie Node.js 20 ou plus et Figma Desktop sur macOS ou Windows. Installe ce qui manque depuis https://nodejs.org/ et https://www.figma.com/downloads/ avec les méthodes autorisées. Ouvre Figma Desktop. Laisse-moi gérer la connexion au compte et les validations du système.
 
-2. Utilise un dossier local durable, de préférence Documents/FS-Figma-Scrapper/2.1.1 dans mon profil. Récupère le lanceur autonome fs.mjs par HTTPS à cette adresse. Réutilise une copie identique si elle existe. Préserve les fichiers différents ou modifiés. Avant toute exécution, vérifie que le SHA-256 correspond exactement à la valeur ci-dessous. Arrête-toi si elle diffère.
+2. Utilise un dossier local durable, de préférence Documents/FS-Figma-Scrapper/2.2.0 dans mon profil. Récupère le lanceur autonome fs.mjs par HTTPS à cette adresse. Réutilise une copie identique si elle existe. Préserve les fichiers différents ou modifiés. Avant toute exécution, vérifie que le SHA-256 correspond exactement à la valeur ci-dessous. Arrête-toi si elle diffère.
 
-https://connected-mate.github.io/figma-scrapper/releases/2.1.1/fs.mjs
+https://connected-mate.github.io/figma-scrapper/releases/2.2.0/fs.mjs
 
-SHA-256  42763fa3cd4479edda321046975434826a2ebeed8f5e6139635919ae0a8d77a2
+SHA-256  377a264c3b8960394ebe68ef23ed53c3f9c2b73f54a2ce7a4284735b4b9392fe
 
-3. Depuis ce dossier, lance node fs.mjs setup. Il extrait le plugin et lance ou rejoint le pont local. Lis le chemin absolu manifest, le chemin launcher et le code pin à usage unique du JSON. Garde ce code local. Si les processus en arrière-plan sont indisponibles, laisse node fs.mjs start actif dans une seconde session de terminal. Retiens le chemin du lanceur pour le prompt 2.
+3. Depuis ce dossier, lance node fs.mjs setup. Il extrait le plugin et lance ou rejoint le pont local. Lis les chemins absolus manifest et launcher dans le JSON. Garde le dossier du plugin sur cette machine. Si les processus en arrière-plan sont indisponibles, laisse node fs.mjs start actif dans une seconde session de terminal. Retiens le chemin du lanceur pour le prompt 2.
 
 4. Si tu es Codex ou Claude Code avec la CLI correspondante, vérifie si le serveur MCP fs-figma est déjà déclaré. S’il est absent, applique seulement ta commande fournie par node fs.mjs config et vérifie avec mcp get fs-figma dans ta CLI. Ne remplace aucune autre configuration. Si MCP est indisponible dans cette conversation, utilise directement le terminal. Garde le pont sur la boucle locale et n’ouvre aucun tunnel distant.
 
 5. Avec Computer Use, dans le fichier Design choisi sur Figma Desktop, ouvre Plugins &gt; Development &gt; Import plugin from manifest… puis choisis le manifeste renvoyé par setup. Sur Mac, saisis son chemin complet via Cmd+Maj+G dans le sélecteur. Si cette version est déjà installée, réutilise-la. Lance FS — Figma Scrapper depuis Development. Conserve la sélection.
 
-6. Je t’autorise à connecter ce fichier en lecture locale à FS. Si ce fichier précis est déjà connecté, conserve sa session et passe à la vérification. Sinon, saisis toi-même les six chiffres dans le plugin et clique sur « Connecter ce fichier ». Si le code a expiré, lance node fs.mjs pair. Laisse le cadrage désactivé. Exécute node fs.mjs files puis node fs.mjs check --file FILE_ID en remplaçant FILE_ID par le véritable fileId. Vérifie ok=true et la version 2.1.1. Garde le plugin et le pont ouverts.
+6. Je t’autorise à connecter ce fichier en lecture locale à FS. Si ce fichier précis est déjà connecté, conserve sa session et passe à la vérification. FS se connecte automatiquement au lancement. Choisis FR dans le panneau. Si la connexion a été suspendue, clique sur « Reconnecter ce fichier ». Laisse le cadrage désactivé. Exécute node fs.mjs files puis node fs.mjs check --file FILE_ID --wait 15 en remplaçant FILE_ID par le véritable fileId. Vérifie ok=true et la version 2.2.0. Garde le plugin et le pont ouverts.
 
-Si tu ne peux pas piloter le bureau, termine toutes les étapes accessibles et donne-moi uniquement les clics restants, le chemin du manifeste et le code temporaire. Vérifie ensuite la connexion. Quand tout est prêt, invite-moi à sélectionner une frame, à cliquer sur « Copier le prompt 2 » dans FS et à le coller ici. Attends ce deuxième prompt avant de coder.</template><template id="prompt-two">Prompt 2 · FS — Figma Scrapper. Reproduis ma sélection Figma dans ce projet. Prends en charge la lecture, le développement, les tests et les corrections visuelles. Garde la maquette en lecture seule.
+Si tu ne peux pas piloter le bureau, termine toutes les étapes accessibles et donne-moi uniquement les clics restants avec le chemin du manifeste. Vérifie ensuite la connexion. Invite-moi à sélectionner une frame et à te donner le prompt 2 depuis https://connected-mate.github.io/figma-scrapper/#selection ou node fs.mjs prompt. Attends ma demande avant de coder.</template><template id="prompt-two">Prompt 2 · FS — Figma Scrapper. Reproduis ma sélection Figma dans ce projet. Prends en charge la lecture, le développement, les tests et les corrections visuelles. Garde la maquette en lecture seule.
 
 Lis la sélection actuelle. Si elle est vide ou ambiguë, demande-moi la cible avant de coder.
 
-Commence par fs_files et fs_context en MCP. Réutilise la connexion active à ce fichier. Si MCP est indisponible, utilise le lanceur local FS 2.1.1.
+Commence par fs_files et fs_context en MCP. Réutilise la connexion active à ce fichier. Si MCP est indisponible, utilise le lanceur local FS 2.2.0.
 
-Retrouve le lanceur du prompt 1, de la configuration MCP fs-figma ou du chemin Documents/FS-Figma-Scrapper/2.1.1/fs.mjs dans mon profil. S’il manque, utilise Node.js 20 ou plus et récupère https://connected-mate.github.io/figma-scrapper/releases/2.1.1/fs.mjs sous le nom fs.mjs dans son propre dossier. Avant de le lancer, compare son SHA-256 à celui de https://connected-mate.github.io/figma-scrapper/releases/2.1.1/fs.sha256 et arrête-toi en cas de différence. Préserve les autres versions. Garde le plugin déjà ouvert.
+Retrouve le lanceur du prompt 1, de la configuration MCP fs-figma ou du chemin Documents/FS-Figma-Scrapper/2.2.0/fs.mjs dans mon profil. S’il manque, utilise Node.js 20 ou plus et récupère https://connected-mate.github.io/figma-scrapper/releases/2.2.0/fs.mjs sous le nom fs.mjs dans son propre dossier. Avant de le lancer, compare son SHA-256 à celui de https://connected-mate.github.io/figma-scrapper/releases/2.2.0/fs.sha256 et arrête-toi en cas de différence. Préserve les autres versions. Garde le plugin déjà ouvert.
 
 Si tu utilises le terminal, commence par cette commande depuis le dossier du lanceur.
 
 node fs.mjs files
 
-La commande guide donne toute la procédure. Si le pont est arrêté ou le fichier déconnecté, utilise node fs.mjs setup ou fs_connect. Avec Computer Use, saisis toi-même les six chiffres dans FS sur Figma Desktop et clique sur « Connecter ce fichier ». Sans contrôle du bureau, demande-moi uniquement ce geste. Vérifie le fichier, la page et la cible. Après reconnexion, relève le nouveau fileId. Ne substitue jamais un autre fichier. Passe file ou --file à chaque appel.
+La commande guide donne toute la procédure. Si le pont est arrêté ou le fichier déconnecté, utilise node fs.mjs setup ou fs_connect. Avec Computer Use, ouvre FS dans le fichier demandé. La connexion est automatique. Si elle est suspendue, clique sur « Reconnecter ce fichier ». Sans contrôle du bureau, demande-moi uniquement d’ouvrir FS dans le bon fichier. Vérifie le fichier, la page et la cible. Après reconnexion, relève le nouveau fileId. Ne substitue jamais un autre fichier. Passe file ou --file à chaque appel.
 
-Inspecte fs_node, fs_children et fs_preview. Suis nextCursor et omittedChildren. Lis les variables, styles et composants utiles. Avant le transfert, demande fs_context avec jobs: true (en terminal, context --jobs). Passe nextJobCursor à cursor jusqu’à la fin. Vérifie la source, root et sampleIds avant de reprendre un lot dans le même dossier de sortie. Ne confonds pas les fichiers homonymes. Utilise fs_assets puis fs_pull par lots de quatre. Suis next jusqu’à complete, relance uniquement les échecs et utilise fs_changes pour actualiser les ressources modifiées.
+Utilise fs_overview pour voir plusieurs écrans numérotés. Commence par fs_node en mode compact. Approfondis les calques utiles en mode complet, avec fs_children et fs_preview. Suis nextCursor et omittedChildren. Lis les variables, styles et composants utiles. Avant le transfert, demande fs_context avec jobs: true (en terminal, context --jobs). Passe nextJobCursor à cursor jusqu’à la fin. Vérifie la source, root et sampleIds avant de reprendre un lot dans le même dossier de sortie. Ne confonds pas les fichiers homonymes. Utilise fs_assets puis fs_pull par lots de quatre. Suis next jusqu’à complete, relance uniquement les échecs. Lorsque paused vaut true, respecte retryAfterMs et vérifie la connexion de Figma avant de reprendre. Utilise fs_changes pour actualiser les ressources modifiées.
 
 Implémente de vrais composants en respectant le projet. Teste-les. Capture le rendu du code en PNG aux mêmes dimensions et à la même échelle que la référence. Utilise fs_compare avec le chemin relatif dans le dossier output fourni par fs_files ou transmets againstPng par programme. Examine les zones signalées, corrige le code, relis Figma et compare à nouveau. Donne les mesures vérifiées avant et après, les tests et les écarts restants. Ne fabrique aucune mesure.
 

@@ -6,25 +6,39 @@ Ce guide sert à reconstruire une interface dans un projet à partir d’un fich
 
 ## Installer et connecter FS
 
-Au premier prompt, vérifie le SHA-256 indiqué avant d’exécuter le lanceur. Utilise `node fs.mjs setup` avec Node.js 20 ou plus. Dans Figma Desktop, ouvre le fichier choisi et utilise le menu Plugins › Development › Import plugin from manifest… pour importer le chemin `manifest` si nécessaire. Lance FS, saisis toi-même le code à usage unique et clique sur « Connecter ce fichier ». Si tu n’as pas accès au bureau, demande seulement les manipulations qui te manquent. N’affiche jamais le code dans un journal partagé.
+Au premier prompt, vérifie le SHA-256 indiqué avant d’exécuter le lanceur. Utilise `node fs.mjs setup` avec Node.js 20 ou plus. Dans Figma Desktop, ouvre le fichier choisi et utilise le menu Plugins › Development › Import plugin from manifest… pour importer le chemin `manifest` si nécessaire. Lance FS pour connecter ce fichier en lecture seule. La connexion est automatique. Si tu n’as pas accès au bureau, indique uniquement les gestes restants. Garde le dossier du plugin sur cette machine. Pour utiliser l’anglais, sélectionne EN dans le plugin et précise `--lang en` ou `FS_LANG=en` au lanceur.
 
-Vérifie `node fs.mjs files` puis `node fs.mjs check --file FILE_ID` avec l’identifiant obtenu. Attends le prompt 2 avant de développer. Les identifiants de calques copiés par le plugin priment sur un changement de sélection ultérieur. Une reconnexion change l’identifiant de session. Vérifie la maquette et les calques avant de reprendre.
+Vérifie `node fs.mjs files` puis `node fs.mjs check --file FILE_ID` avec l’identifiant obtenu. Attends le [deuxième prompt](https://connected-mate.github.io/figma-scrapper/#selection) ou une demande explicite avant de développer. La commande `node fs.mjs prompt` le fournit aussi. Les identifiants de calques copiés par le plugin priment sur un changement de sélection ultérieur. Une reconnexion change l’identifiant de session. Vérifie la maquette et les calques avant de reprendre.
 
 ## Choisir une cible
 
-1. Appelle `fs_files`. Garde le chemin `output` et le `fileId` du fichier demandé. S’il manque, appelle `fs_connect` et utilise le code dans le plugin pour le fichier demandé. Vérifie ensuite `fs_files`. Utilise le paramètre `file` sur tous les appels concernant cette maquette.
+1. Appelle `fs_files`. Garde le chemin `output` et le `fileId` du fichier demandé. S’il manque, appelle `fs_connect` et ouvre FS dans le fichier demandé. Après une déconnexion volontaire, clique sur « Reconnecter ce fichier ». Vérifie ensuite `fs_files`. Utilise le paramètre `file` sur tous les appels concernant cette maquette.
 2. Appelle `fs_context`. Relève la page, la sélection et la `revision`. Si la sélection contient une seule frame, garde son identifiant pour toute la passe. Si l’utilisateur a fourni une URL Figma, passe-la telle quelle à `id` quand elle contient `node-id`. Vérifie que le fichier, le nom du calque et son aperçu correspondent à la demande.
-3. Lis `fs_node` avec `depth: 1` et `limit: 20`, puis `fs_preview`. Une sélection vide peut être explorée avec `fs_pages`, `fs_children` et `fs_search`. Évite de parcourir tout le fichier quand la page ou le parent sont connus.
+3. Commence par `fs_overview`, puis `fs_node` avec `compact: true`, `depth: 1` et `limit: 20`. Approfondis les calques utiles en mode complet et examine `fs_preview`. Une sélection vide peut être explorée avec `fs_pages`, `fs_children` et `fs_search`. Évite de parcourir tout le fichier quand la page ou le parent sont connus.
 4. Si un objet a `omittedChildren`, passe **son** identifiant et son `nextChild` à `fs_children` dans les champs `id` et `cursor`. Pour les listes, renvoie `nextCursor` comme `cursor` avec les mêmes filtres jusqu’à ce qu’il soit nul. Un groupe vide peut être suivi de résultats.
 
-## Les 17 outils
+## Comparer plusieurs écrans
+
+`fs_overview` rend jusqu’à six aperçus numérotés à la fois, quatre par défaut. `items` associe chaque numéro à l’identifiant du calque, à ses dimensions réelles et à sa position dans la planche. Une image manquante conserve son numéro avec le champ `error`. Pour comparer au pixel près, utilise toujours `fs_compare` sur la frame d’origine.
+
+- Sans argument, FS privilégie la sélection puis les frames visibles de la page active. Pour ignorer la sélection, utilise `page: "current"`.
+- Passe `id` pour voir les enfants d’une section, ou `ids` pour imposer les cibles et leur ordre. Garde les mêmes filtres avec `nextCursor`. Les sources `id`, `ids` et `page` sont exclusives.
+- En mode compact, `fs_node` conserve les identifiants, la géométrie, le texte, la typographie, les fonds et les propriétés principales d’Auto Layout. Repasse en mode complet pour les effets, les segments de texte mixte, les variantes, les liaisons et le CSS. Tu peux demander `css: true` dès le premier passage.
+
+```sh
+node fs.mjs overview --page current --limit 4 --out apercu.png
+node fs.mjs node --id 12:34 --compact --depth 3 --limit 30
+node fs.mjs node --id 12:35 --depth 1
+```
+
+## Les 18 outils
 
 La colonne terminal indique ce qui suit `node fs.mjs`. Les identifiants sont fictifs. L’option `--file` ou la variable `FS_FILE` cible le fichier connecté. Les options avec tiret deviennent des noms en camelCase en MCP, par exemple `--other-id` devient `otherId`.
 
 | MCP | Terminal | Usage |
 |---|---|---|
 | `fs_files` | `files` | Lister les fichiers connectés. En MCP, relever aussi le dossier de sortie. |
-| `fs_connect` | `pair` | Obtenir un code à usage unique, valable cinq minutes. En terminal, démarrer le pont avec `start` au préalable. |
+| `fs_connect` | `connect` | Rejoindre le pont et vérifier les connexions. En terminal, lance `setup` si nécessaire. |
 | `fs_context` | `context --jobs` | Lire la sélection, la révision, le droit de cadrage et, sur demande, les lots locaux connus pour ce fichier. |
 | `fs_pages` | `pages --limit 25` | Trouver les pages par nom ou identifiant. |
 | `fs_children` | `children --id 12:34` | Lire les enfants directs d’un calque. Pour une page, utiliser `--page`. |
@@ -34,6 +48,7 @@ La colonne terminal indique ce qui suit `node fs.mjs`. Les identifiants sont fic
 | `fs_variables` | `variables --query accent --css` | Lire les variables, modes et alias. Cibler une collection par son ID avec `--collection`. |
 | `fs_styles` | `styles --kind text` | Lire les styles locaux `paint`, `text`, `effect` ou `grid`. |
 | `fs_assets` | `assets --id 12:34` | Chercher les ressources sous un calque ou sur la page courante. `--nested` descend dans les groupes détectés. |
+| `fs_overview` | `overview --page current --limit 4` | Voir plusieurs écrans et retrouver les calques par numéro. |
 | `fs_preview` | `preview --id 12:34 --out ref.png` | Voir un rendu Figma récent. MCP retourne une image PNG directement, le terminal écrit un fichier. |
 | `fs_asset` | `asset --id 12:35 --format SVG` | Récupérer une ressource précise. En MCP, utiliser `save: true` pour écrire sur le disque du pont. |
 | `fs_pull` | `pull --job accueil --root 12:34 --batch 4` | Découvrir puis télécharger un lot avec reprise. |
@@ -56,6 +71,7 @@ En MCP, le premier appel à `fs_pull` peut prendre les arguments suivants. Rempl
 - **Découverte par frame** — `root` inventorie les descendants. Le format automatique choisit l’image source pour un remplissage image, et généralement un SVG pour une icône. Vérifie les candidats avec `fs_assets`. Utilise `nested: true` si une ressource contient elle-même des éléments à extraire.
 - **Liste connue** — Utilise `ids` à la place de `root`, par exemple `{"job":"navigation","ids":["12:35","12:36"],"format":"SVG"}`. Un ID explicite convient aussi à une image ou une icône isolée. Avec une liste explicite, le format automatique produit un PNG. `IMAGE` donne le remplissage original sans recadrage. `PNG` rend l’apparence composée dans Figma. `SVG` vectorise les textes. `JSON` conserve une description bornée du calque.
 - **Reprise** — Attends la réponse de chaque appel. Traite `results` immédiatement. Si `complete` vaut `false`, récupère l’objet `next`, ajoute le même `file` et rappelle `fs_pull`. Continue si `moreToDiscover` est vrai, même sans résultats. Réduis `batch` pour les gros éléments. Si un même échec persiste, explique-le et choisis une ressource plus petite ou un autre format dans un nouveau lot.
+- **Figma hors ligne** — Si `paused` vaut `true`, attends `retryAfterMs` et vérifie la connexion de Figma. Réutilise ensuite `next` pour reprendre le même lot. Les éléments réussis sont conservés et la ressource interrompue reste en attente. Évite les relances en boucle. Pour `fs_overview`, garde la même source et reprends avec `nextCursor`.
 - **Interruption** — Après reconnexion, vérifie la maquette et utilise le nouveau `fileId`, le même répertoire et le même `job`. L’index est enregistré après chaque élément dans `jobs/<job>/index.json`. Un lot est associé au nom du fichier et à l’ID de sa première page. Donne des noms de lots distincts aux fichiers homonymes. Si la maquette est renommée ou si la première page change, ouvre un nouveau lot.
 - **Mise à jour** — Une fois le lot terminé, utilise `only` pour les calques connus qui ont changé ou `refresh` une seule fois pour refaire l’inventaire. Reprends avec `next`. Un résultat `updated` peut donner `previousPath` pour la comparaison. `verify` recherche les copies locales absentes ou altérées. `retry` remet les erreurs dans la file.
 
