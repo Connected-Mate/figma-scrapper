@@ -25,7 +25,7 @@ La colonne terminal indique ce qui suit `node fs.mjs`. Les identifiants sont fic
 |---|---|---|
 | `fs_files` | `files` | Lister les fichiers connectés. En MCP, relever aussi le dossier de sortie. |
 | `fs_connect` | `pair` | Obtenir un code à usage unique, valable cinq minutes. En terminal, démarrer le pont avec `start` au préalable. |
-| `fs_context` | `context` | Lire la page active, le nombre de pages, la sélection, la révision et le droit de cadrage. |
+| `fs_context` | `context --jobs` | Lire la sélection, la révision, le droit de cadrage et, sur demande, les lots locaux connus pour ce fichier. |
 | `fs_pages` | `pages --limit 25` | Trouver les pages par nom ou identifiant. |
 | `fs_children` | `children --id 12:34` | Lire les enfants directs d’un calque. Pour une page, utiliser `--page`. |
 | `fs_search` | `search --page current --query Carte --type FRAME` | Chercher un nom ou un texte, sur toutes les pages si aucun périmètre n’est fourni. |
@@ -42,6 +42,10 @@ La colonne terminal indique ce qui suit `node fs.mjs`. Les identifiants sont fic
 | `fs_focus` | `focus --id 12:35` | Changer de page ou sélectionner et cadrer un calque si l’utilisateur a activé cette option. |
 
 ## Récupérer les ressources en plusieurs passes
+
+Avant de créer un lot, demande `fs_context` avec `jobs: true`, ou exécute `node fs.mjs context --jobs --file ID_DE_SESSION`. Le résultat contient les lots du dossier de sortie associés au nom du fichier et à l’identifiant de sa première page. Passe `nextJobCursor` comme `cursor` jusqu’à ce qu’il soit nul, même si une page est vide. Un index illisible augmente le compteur `unreadableJobs`.
+
+Vérifie que la source, la racine `root` et les identifiants `sampleIds` correspondent à la cible. Des copies homonymes peuvent partager ces identifiants. En cas de doute, demande la cible précise. Pour un lot reconnu, complète son objet `next` avec le `file` actuel et appelle `fs_pull`. Un autre agent ayant accès au même dossier de sortie peut poursuivre le transfert ainsi. Les lots terminés ont `complete: true` et `next: null`.
 
 En MCP, le premier appel à `fs_pull` peut prendre les arguments suivants. Remplace la valeur de `file` par celle de `fs_files`.
 

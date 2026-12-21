@@ -1,19 +1,19 @@
-Prompt 1 · Install FS — Figma Scrapper 2.1.0 on this computer and connect my Figma Design file. Do the work yourself using the local terminal and Computer Use. Confirm a live plugin response before reporting success. Leave the design and project code untouched at this stage.
+Prompt 1 · Install FS — Figma Scrapper 2.1.1 on this computer and connect my Figma Design file. Do the work yourself using the local terminal and Computer Use. Confirm a live plugin response before reporting success. Leave the design and project code untouched at this stage.
 
 1. Use my chosen Figma file, or the active Design file if unambiguous. If necessary, ask which file I want. Check for Node.js 20+ and the Figma desktop app on macOS or Windows. Install missing prerequisites from https://nodejs.org/ and https://www.figma.com/downloads/ using approved installation methods. Open Figma Desktop. Leave sign-in and OS approvals to me.
 
-2. Use a permanent local folder, preferably Documents/FS-Figma-Scrapper/2.1.0 in my user profile. Get the standalone fs.mjs there over HTTPS. If an identical file already exists, reuse it. Preserve any different or edited files. Verify the SHA-256 against the exact value below before executing. Stop on mismatch.
+2. Use a permanent local folder, preferably Documents/FS-Figma-Scrapper/2.1.1 in my user profile. Get the standalone fs.mjs there over HTTPS. If an identical file already exists, reuse it. Preserve any different or edited files. Verify the SHA-256 against the exact value below before executing. Stop on mismatch.
 
-https://connected-mate.github.io/figma-scrapper/fs.mjs?v=2.1.0-8207771cae83
+https://connected-mate.github.io/figma-scrapper/releases/2.1.1/fs.mjs
 
-SHA-256  8207771cae835013b0cbaee6f51ef358b02339bbf7c659b135eeae9dd6e6f528
+SHA-256  42763fa3cd4479edda321046975434826a2ebeed8f5e6139635919ae0a8d77a2
 
 3. From that folder run node fs.mjs setup. It extracts the plugin and starts or joins the local bridge. Read the absolute manifest path, launcher path and single-use pin from its JSON. Keep the PIN local. If background processes are unavailable, leave node fs.mjs start running in a separate terminal session. Keep the launcher path for prompt 2.
 
-4. If you are Codex or Claude Code with the corresponding local CLI, inspect the current fs-figma MCP entry. If absent, use only your matching command from node fs.mjs config and verify it with mcp get fs-figma. Do not overwrite another entry. Use the local CLI directly in this session if MCP is unavailable. Do not expose a port or open a remote tunnel.
+4. If you are Codex or Claude Code with the corresponding local CLI, inspect the current fs-figma MCP entry. If absent, use only your matching command from node fs.mjs config and verify it with mcp get fs-figma. Do not overwrite another entry. Use the local CLI directly in this session if MCP is unavailable. Keep the bridge on loopback and do not open a remote tunnel.
 
 5. Use Computer Use in Figma Desktop. In the chosen Design file, open Plugins > Development > Import plugin from manifest… and select the manifest returned by setup. On Mac, use Cmd+Shift+G in the file picker for the full path. Reuse an existing installation of this version. Launch FS — Figma Scrapper from Development. Keep the selection unchanged.
 
-6. I authorize connecting this file to FS for local read access. In the plugin, enter the six-digit pin yourself and click “Connecter ce fichier”. If it has expired, run node fs.mjs pair. Do not enable viewport control. Run node fs.mjs files and node fs.mjs check --file FILE_ID with the actual connected fileId. Confirm ok=true and version 2.1.0. Keep the plugin and bridge running.
+6. I authorize connecting this file to FS for local read access. If this exact file is already connected, keep its session and proceed to verification. Otherwise, enter the six-digit pin yourself in the plugin and click “Connecter ce fichier”. If it has expired, run node fs.mjs pair. Do not enable viewport control. Run node fs.mjs files and node fs.mjs check --file FILE_ID with the actual connected fileId. Confirm ok=true and version 2.1.1. Keep the plugin and bridge running.
 
-If desktop control is unavailable, complete all terminal steps and give me only the remaining clicks with the manifest path and the temporary code. Then verify the connection. When ready, ask me to select a frame, click “Copier le prompt 2” in FS and paste it here. Do not start implementation yet.
+If desktop control is unavailable, complete all terminal steps and give me only the remaining clicks with the manifest path and the temporary code. Then verify the connection. When ready, ask me to select a frame, switch Prompt · FR to EN in FS, click “Copy prompt 2” and paste it here. Do not start implementation yet.
