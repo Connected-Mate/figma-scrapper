@@ -1,0 +1,55 @@
+WEBVTT
+
+1
+00:00:00.000 --> 00:00:04.000 line:90%
+[Musique électronique] Du calque Figma au code
+avec FS et la maquette de démo Arcade UI.
+
+2
+00:00:04.000 --> 00:00:07.350 line:90%
+Copie le premier prompt et donne-le à un agent
+qui a accès à ton ordinateur.
+
+3
+00:00:07.350 --> 00:00:10.000 line:90%
+FS se connecte au fichier en lecture seule.
+
+4
+00:00:10.000 --> 00:00:12.950 line:90%
+Sélectionne la carte de score dans Figma
+et donne le deuxième prompt à ton agent.
+
+5
+00:00:12.950 --> 00:00:16.000 line:90%
+L’agent lit les dimensions, le rayon des angles
+et la marge intérieure de 20 pixels.
+
+6
+00:00:16.000 --> 00:00:19.500 line:90%
+L’agent récupère les quatre premières icônes SVG.
+
+7
+00:00:19.500 --> 00:00:22.000 line:90%
+Le deuxième lot complète les huit icônes.
+
+8
+00:00:22.000 --> 00:00:24.900 line:90%
+La marge du code est de 32 pixels.
+Dans Figma, elle est de 20 pixels.
+
+9
+00:00:24.900 --> 00:00:28.000 line:90%
+Les pixels différents apparaissent en rose.
+
+10
+00:00:28.000 --> 00:00:30.600 line:90%
+L’agent ramène la marge à 20 pixels.
+
+11
+00:00:30.600 --> 00:00:34.000 line:90%
+Le nouvel essai ne montre plus aucun écart.
+
+12
+00:00:34.000 --> 00:00:37.950 line:90%
+Sélectionne ton calque et donne le prompt 2
+à ton agent. [Fin de la musique]

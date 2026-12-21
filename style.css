@@ -321,3 +321,57 @@ dialog .step-actions{margin-top:1rem}
 @media(max-width:925px){.actions{gap:6px}.lang{padding-inline:6px}.step-actions{gap:14px}.code-foot{padding:1rem}}
 @media(max-width:760px){#installation{--size:clamp(3.35rem,11.3vw,6.6rem)}.steps li:before{margin-top:0}.steps li{padding-block:1.6rem}.where{font-size:.83rem}#installation .button,.step-actions .button{padding-inline:1.05rem;font-size:1rem}.read{font-size:1rem}}
 @media(max-width:380px){.lang{padding:8px 4px}.steps li{gap:12px}.nav-cta{padding-inline:10px}.step-actions{gap:16px}#menu{width:34px}}
+
+/* Video and chapter controls */
+.cinema{--size:clamp(3.2rem,4.7vw,5.75rem);max-width:1180px;max-width:clamp(720px,177svh - 432px,1180px);padding-top:22px;margin-top:clamp(42px,5.4vw,85px)}
+.movie-head,.movie-links{display:flex;align-items:flex-end;justify-content:space-between;gap:1rem}
+.movie-head{margin-bottom:20px}
+.movie-head h2{margin:.08em 0 0;line-height:1.04}
+.movie-head .kicker{font-size:.87rem;letter-spacing:.045em}
+.movie-head .kicker b{line-height:1}
+.movie-head .kicker span{color:#4b6061}
+.movie-lang{border:1.5px solid var(--ink);border-radius:2rem;padding:.53rem 1rem;font:1rem var(--mono);letter-spacing:.05em}
+.movie-lang:hover{background:var(--ink);color:var(--green)}
+.movie-screen{position:relative;border-radius:20px;overflow:hidden;background:var(--ink);color:var(--cream);isolation:isolate;box-shadow:0 6px 0 #09232625;aspect-ratio:16/9}
+.movie-screen video{width:100%;height:auto;aspect-ratio:16/9;display:block;object-fit:contain;position:relative}
+.movie-screen .movie-go{position:absolute;top:50%;left:52%;display:grid;place-items:center;transform:translate(-50%,-50%);border:3px solid var(--ink);width:clamp(55px,8.2vw,102px);aspect-ratio:1/1;border-radius:50%;color:var(--ink);background:var(--yellow);box-shadow:inset 0 3px 1px #fff9,0 4px #d29000,0 7px var(--ink),0 12px 30px #030c0e8a;transition:transform .19s,background .19s}
+.movie-go svg{width:38%;margin-left:5%}
+.movie-screen .movie-go:hover{transform:translate(-50%,-52%) scale(1.05);background:#fff020}
+.movie-screen .movie-go:active{transform:translate(-50%,-47%)}
+.movie-go[hidden],.movie-warning[hidden]{display:none!important}
+.movie-screen video:focus-visible{outline-offset:-4px;outline-color:var(--yellow)}
+.movie-steps{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:7px;margin:26px 0 12px}
+.movie-steps button{text-align:left;padding:.8rem .25rem .4rem 0;border-top:3px solid #14282d38;font-size:clamp(.95rem,1.32vw,1.24rem);font-weight:680;letter-spacing:-.03em;transition:border-color .15s}
+.movie-steps span{display:block;color:#546364;font:400 .82rem var(--mono);margin-bottom:5px}
+.movie-steps button:hover,.movie-steps button[aria-current]{border-color:var(--red)}
+.movie-steps [aria-current] span{color:#af2c17}
+.movie-steps [aria-current] span:before{content:'● ';font-size:.8rem}
+.movie-links{align-items:flex-start;border-bottom:1px solid #14282d38;padding:12px 0 26px}
+.movie-links .under{font-size:1rem;margin:0;flex-shrink:0}
+.movie-links details{margin:0;border:0;color:#3e5150;max-width:44rem}
+.movie-links summary{font:500 1rem/1.5 Space,sans-serif;letter-spacing:-.01em;display:list-item;padding:0;list-style:revert;cursor:pointer}
+.movie-links summary:after,.movie-links summary:before{display:none}
+.movie-links details p{font-size:1rem;line-height:1.55;letter-spacing:-.02em;color:var(--ink);margin:14px 0 0;padding:0}
+.movie-warning a{text-decoration:underline}
+#essai{padding-top:clamp(60px,8vw,112px)}
+#essai :focus-visible{outline:3px solid var(--blue,#1555e7)}
+@media(max-width:760px){
+ .cinema{padding-top:24px;margin-top:40px}
+ .movie-head{margin-bottom:15px}
+ .movie-links{flex-wrap:wrap;gap:15px}
+ .movie-steps{grid-template-columns:repeat(3,minmax(0,1fr));gap:10px 6px;margin-top:24px}
+ .movie-steps button{font-size:1rem;letter-spacing:-.035em;padding:.6rem 0 .36rem}
+ .movie-steps span{font-size:.77rem}
+ .movie-lang{font-size:.89rem}
+ .movie-screen{border-radius:13px}
+ .movie-screen .movie-go{border-width:2px;box-shadow:inset 0 2px 1px #fff9,0 2px #d29000,0 4px var(--ink),0 7px 22px #030c0e8a}
+ .movie-links .under,.movie-links summary{font-size:.94rem}
+}
+@media(max-width:395px){
+ .movie-steps{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .movie-links{flex-direction:column}
+ .movie-head h2{font-size:2.86rem}
+ .movie-head .kicker{font-size:.77rem}
+}
+.movie-links summary:hover{color:#a12718}
+.movie-head .movie-lang:focus-visible,.movie-steps button:focus-visible,.movie-links :focus-visible{outline:3px solid #164adc}

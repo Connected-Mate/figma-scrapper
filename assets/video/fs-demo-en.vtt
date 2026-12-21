@@ -1,0 +1,55 @@
+WEBVTT
+
+1
+00:00:00.000 --> 00:00:04.000 line:90%
+[Electronic music] From a Figma layer to code
+with FS and the Arcade UI sample.
+
+2
+00:00:04.000 --> 00:00:07.350 line:90%
+Copy the first prompt and give it to an agent
+with access to your desktop.
+
+3
+00:00:07.350 --> 00:00:10.000 line:90%
+FS connects to the file in read-only mode.
+
+4
+00:00:10.000 --> 00:00:12.950 line:90%
+Select the score card in Figma
+and give the agent the second prompt.
+
+5
+00:00:12.950 --> 00:00:16.000 line:90%
+The agent reads the dimensions, corner radius
+and 20-pixel padding.
+
+6
+00:00:16.000 --> 00:00:19.500 line:90%
+The agent retrieves the first four SVG icons.
+
+7
+00:00:19.500 --> 00:00:22.000 line:90%
+The second batch brings the total to eight.
+
+8
+00:00:22.000 --> 00:00:24.900 line:90%
+The code uses 32 pixels of padding.
+Figma uses 20 pixels.
+
+9
+00:00:24.900 --> 00:00:28.000 line:90%
+Changed pixels appear in pink.
+
+10
+00:00:28.000 --> 00:00:30.600 line:90%
+The agent changes the padding to 20 pixels.
+
+11
+00:00:30.600 --> 00:00:34.000 line:90%
+The new comparison shows no difference.
+
+12
+00:00:34.000 --> 00:00:37.950 line:90%
+Select your layer and give your agent prompt 2.
+[Music fades]

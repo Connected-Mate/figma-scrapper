@@ -144,3 +144,49 @@ reader.addEventListener('close',()=>{
 })
 window.addEventListener('hashchange',openTranslatedPrompt)
 openTranslatedPrompt()
+
+// Keep playback local. Nothing is fetched from the bridge by the public demo.
+const movie=select('#walkthrough')
+const startMovie=select('.movie-go')
+const warning=select('.movie-warning')
+const chapters=[...document.querySelectorAll('[data-seconds]')]
+let pendingSeek=null
+const updateMovie=()=>{
+  const seconds=movie.currentTime
+  const active=chapters.filter(c=>Number(c.dataset.seconds)<=seconds).at(-1)
+  for(const chapter of chapters){
+    if(chapter===active&&!movie.ended)chapter.setAttribute('aria-current','step')
+    else chapter.removeAttribute('aria-current')
+  }
+}
+function loadChapter(){
+  if(pendingSeek==null)return
+  movie.currentTime=pendingSeek
+  pendingSeek=null
+  updateMovie()
+}
+async function playMovie(seconds){
+  startMovie.hidden=true
+  warning.hidden=true
+  pendingSeek=seconds
+  if(movie.readyState>0)loadChapter()
+  try{await movie.play()}
+  catch(error){
+    if(error.name==='AbortError')return
+    if(movie.paused)startMovie.hidden=false
+    warning.hidden=true
+    if(error.name!=='NotAllowedError')warning.hidden=false
+  }
+}
+movie.addEventListener('loadedmetadata',loadChapter)
+movie.addEventListener('play',()=>{startMovie.hidden=true;warning.hidden=true})
+movie.addEventListener('timeupdate',updateMovie)
+movie.addEventListener('ended',()=>{startMovie.hidden=false;updateMovie()})
+movie.addEventListener('error',()=>{startMovie.hidden=true;warning.hidden=false})
+startMovie.hidden=!!movie.error
+startMovie.onclick=()=>playMovie(movie.ended?0:movie.currentTime)
+for(const chapter of chapters)chapter.onclick=()=>{
+  const bounds=movie.getBoundingClientRect()
+  if(bounds.top<0||bounds.bottom>innerHeight)movie.scrollIntoView({block:'center'})
+  playMovie(Number(chapter.dataset.seconds)+.48)
+}
