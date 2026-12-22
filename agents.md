@@ -12,9 +12,9 @@ Vérifie `node fs.mjs files` puis `node fs.mjs check --file FILE_ID` avec l’id
 
 ## Choisir une cible
 
-1. Appelle `fs_files`. Garde le chemin `output` et le `fileId` du fichier demandé. S’il manque, appelle `fs_connect` et ouvre FS dans le fichier demandé. Après une déconnexion volontaire, clique sur « Reconnecter ce fichier ». Vérifie ensuite `fs_files`. Utilise le paramètre `file` sur tous les appels concernant cette maquette.
-2. Appelle `fs_context`. Relève la page, la sélection et la `revision`. Si la sélection contient une seule frame, garde son identifiant pour toute la passe. Si l’utilisateur a fourni une URL Figma, passe-la telle quelle à `id` quand elle contient `node-id`. Vérifie que le fichier, le nom du calque et son aperçu correspondent à la demande.
-3. Commence par `fs_overview`, puis `fs_node` avec `compact: true`, `depth: 1` et `limit: 20`. Approfondis les calques utiles en mode complet et examine `fs_preview`. Une sélection vide peut être explorée avec `fs_pages`, `fs_children` et `fs_search`. Évite de parcourir tout le fichier quand la page ou le parent sont connus.
+1. Appelle `fs_context` avec `quick: true` ou lance `node fs.mjs context --quick`. Indique `file` ou `--file` si tu connais déjà la session. Une seule lecture du pont renvoie `fileId`, la page et la sélection. `roundTripMs` mesure cet aller-retour. MCP renvoie aussi `output`. Si la cible correspond, poursuis sans ouvrir les menus de Figma. En cas d’ambiguïté ou de délai dépassé (2,5 s), vérifie `fs_files` et les champs `busy` et `queued`. Laisse finir un export en cours. Si le fichier manque, appelle `fs_connect`, puis ouvre FS dans le fichier demandé uniquement si le panneau est fermé. Après une déconnexion volontaire, respecte le choix de l’utilisateur.
+2. Garde le `fileId` dans le paramètre `file` des appels suivants. Relève la page, la sélection et la `revision` dans la réponse. Si la sélection contient une seule frame, garde son identifiant pour toute la passe. Si l’utilisateur a fourni une URL Figma, passe-la telle quelle à `id` quand elle contient `node-id`. Vérifie que le fichier, le nom du calque et son aperçu correspondent à la demande.
+3. Pour plusieurs écrans, utilise `fs_overview`. Pour une frame, appelle directement `fs_node` avec `compact: true`, `depth: 1` et `limit: 20`. Approfondis les calques utiles en mode complet et examine `fs_preview`. Une sélection vide peut être explorée avec `fs_pages`, `fs_children` et `fs_search`. Évite de parcourir tout le fichier quand la page ou le parent sont connus.
 4. Si un objet a `omittedChildren`, passe **son** identifiant et son `nextChild` à `fs_children` dans les champs `id` et `cursor`. Pour les listes, renvoie `nextCursor` comme `cursor` avec les mêmes filtres jusqu’à ce qu’il soit nul. Un groupe vide peut être suivi de résultats.
 
 ## Comparer plusieurs écrans
@@ -59,7 +59,7 @@ La colonne terminal indique ce qui suit `node fs.mjs`. Les identifiants sont fic
 |---|---|---|
 | `fs_files` | `files` | Lister les fichiers connectés. En MCP, relever aussi le dossier de sortie. |
 | `fs_connect` | `connect` | Rejoindre le pont et vérifier les connexions. En terminal, lance `setup` si nécessaire. |
-| `fs_context` | `context --jobs` | Lire la sélection, la révision, le droit de cadrage et, sur demande, les lots locaux connus pour ce fichier. |
+| `fs_context` | `context --quick` | Session, sélection et révision en un appel. Ajoute `--jobs` pour retrouver les lots locaux. |
 | `fs_pages` | `pages --limit 25` | Trouver les pages par nom ou identifiant. |
 | `fs_children` | `children --id 12:34` | Lire les enfants directs d’un calque. Pour une page, utiliser `--page`. |
 | `fs_search` | `search --page current --query Carte --type FRAME` | Chercher un nom ou un texte, sur toutes les pages si aucun périmètre n’est fourni. |

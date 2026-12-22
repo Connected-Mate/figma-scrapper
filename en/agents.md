@@ -12,9 +12,9 @@ Run `node fs.mjs files`, then `node fs.mjs check --file FILE_ID --wait 15` with 
 
 ## Identify the target
 
-1. Call `fs_files` and keep `output` and the correct `fileId`. If missing, use `fs_connect` and launch FS in the intended file. After a manual disconnect, click **Reconnect this file**. Pass `file` on every call. Reconnecting can change the session ID. Check the original file, page and target before resuming.
-2. Read `fs_context` and note the selection and revision. Preserve explicit IDs supplied by the user. An `id` may also be a Figma URL with a node-id parameter. Check the preview and layer name. If the intended target remains unclear, ask before writing code.
-3. Start with `fs_overview`, then `fs_node` with `compact: true`, `depth: 1` and `limit: 20`. Inspect the relevant layers in detail and request `fs_preview`. For an empty selection, try `fs_pages`, `fs_children` and a scoped `fs_search`.
+1. Call `fs_context` with `quick: true` or run `node fs.mjs context --quick`. Pass `file` or `--file` if known. One live read returns `fileId`, the page, selection and `roundTripMs`. MCP also returns `output`. When the file matches, skip desktop navigation. On ambiguity or timeout (2.5 seconds) check `busy` and `queued` in `fs_files`. Let active exports finish. If missing, use `fs_connect` and launch FS in the intended file only if the panel is closed. Respect a manual disconnect.
+2. Pass the returned `fileId` as `file` on subsequent calls. Note the selection and revision. Recheck the file, page and target whenever the session changes. Preserve explicit IDs supplied by the user. An `id` may also be a Figma URL with a node-id parameter. Check the preview and layer name. If the intended target remains unclear, ask before writing code.
+3. For several screens, use `fs_overview`. For one frame go straight to `fs_node` with `compact: true`, `depth: 1` and `limit: 20`. Inspect the relevant layers in detail and request `fs_preview`. For an empty selection, try `fs_pages`, `fs_children` and a scoped `fs_search`.
 4. For each node with `omittedChildren`, supply its own ID and `nextChild` to `fs_children` as `id` and `cursor`. For lists, keep passing `nextCursor` as `cursor` with the same filters until null, even after an empty page.
 
 ## Compare several screens
@@ -59,7 +59,7 @@ The terminal column follows `node fs.mjs`. Replace the sample IDs with your own.
 |---|---|---|
 | `fs_files` | `files` | List connected files. MCP also gives the output directory. |
 | `fs_connect` | `connect` | Join the local bridge and check connections. From the terminal use `setup` first if needed. |
-| `fs_context` | `context --jobs` | Inspect selection, revision, viewport permission and optionally local jobs. |
+| `fs_context` | `context --quick` | Read session, selection and revision in one call. Add `--jobs` to find local jobs. |
 | `fs_pages` | `pages --limit 25` | List page names and IDs. |
 | `fs_children` | `children --id 12:34` | Read immediate children. Use `--page` for a page. |
 | `fs_search` | `search --page current --query Card --type FRAME` | Search names or text. With no scope, searches all pages. |
