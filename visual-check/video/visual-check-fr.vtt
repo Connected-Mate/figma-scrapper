@@ -1,0 +1,36 @@
+WEBVTT
+
+1
+00:00:00.000 --> 00:00:04.000 line:86%
+[Jazz-funk] Dans Figma Design,
+ouvre FS — Visual Check.
+
+2
+00:00:04.000 --> 00:00:09.500 line:86%
+Clique sur « Essayer un exemple ».
+De A à B, le score bouge de 12 pixels.
+
+3
+00:00:09.500 --> 00:00:14.500 line:86%
+Les écarts apparaissent en rose.
+Zoome sur une différence.
+
+4
+00:00:14.500 --> 00:00:18.750 line:86%
+Passe la tolérance de 0 à 12
+pour ignorer les écarts les plus fins.
+
+5
+00:00:18.750 --> 00:00:23.250 line:86%
+Exporte un PNG si besoin. « Tout effacer »
+libère les captures et garde les fichiers.
+
+6
+00:00:23.250 --> 00:00:27.500 line:86%
+Capture le même cadre en A et en B.
+Le panneau affiche « Rendus identiques ».
+
+7
+00:00:27.500 --> 00:00:32.000 line:86%
+Lis la sélection dans Ressources.
+Enregistre les fichiers dont tu as besoin.

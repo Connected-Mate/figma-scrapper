@@ -1,0 +1,36 @@
+WEBVTT
+
+1
+00:00:00.000 --> 00:00:04.000 line:86%
+[Jazz-funk music] In Figma Design,
+run FS — Visual Check.
+
+2
+00:00:04.000 --> 00:00:09.500 line:86%
+Click “Try a sample”. From A to B,
+the score moves 12 pixels to the right.
+
+3
+00:00:09.500 --> 00:00:14.500 line:86%
+Choose Diff to see changes in pink.
+Zoom in, then click the percentage to fit.
+
+4
+00:00:14.500 --> 00:00:18.750 line:86%
+Raise tolerance from 0 to 12
+to ignore subtle color differences.
+
+5
+00:00:18.750 --> 00:00:23.250 line:86%
+Export a PNG if needed. “Clear all”
+releases captures and keeps saved files.
+
+6
+00:00:23.250 --> 00:00:27.500 line:86%
+Capture the same frame as A and B.
+The panel shows “Exact match”.
+
+7
+00:00:27.500 --> 00:00:32.000 line:86%
+Read one layer in Assets. Save the files
+you need before loading the next four.
