@@ -39,7 +39,19 @@ node fs.mjs node --id 12:34 --compact --depth 3 --limit 30
 node fs.mjs node --id 12:35 --depth 1
 ```
 
-## Les 18 outils
+## Ménager les ressources du Mac
+
+Le prompt 2 inclut le nettoyage. Tu peux aussi utiliser [la consigne seule](https://connected-mate.github.io/figma-scrapper/#prompt-cleanup), le prompt MCP `figma_cleanup` ou `node fs.mjs cleanup-prompt` dans la conversation de travail.
+
+1. Consulte `fs_storage` dans le dossier de sortie initial. Commence en lecture compacte. Les planches, aperçus et comparaisons MCP restent en mémoire par défaut. Pour vérifier plusieurs fois, utilise `metrics: true` ou `compare --metrics`. Réserve `save: true` à une image de différence MCP que tu souhaites conserver.
+2. Récupère uniquement les ressources nécessaires. Pour les copies de travail, choisis un nom inédit et quelques identifiants précis, par exemple `{"job":"accueil-icones","ids":["12:34","12:35"],"format":"SVG","temporary":true}`. En terminal, preview, overview, asset, compare et pull acceptent `--temporary --job accueil-icones` sans `--out`. Garde le même dossier de sortie. Les téléchargements ordinaires sont conservés.
+3. Copie les ressources utiles dans le projet. Vérifie les imports, les tests et l’absence de références aux chemins temporaires. À la fin, examine seulement tes lots terminés avec `fs_storage({"job":"accueil-icones"})`. Si le lot t’appartient et ne sert plus, transmets son objet `apply` exact à `fs_cleanup`. En terminal, utilise `storage --job accueil-icones` puis `cleanup --job accueil-icones --apply --plan VALEUR` avec le plan renvoyé. Ces commandes locales fonctionnent hors ligne. Indique les fichiers supprimés dans `removedFiles` et les octets libérés dans `releasedBytes`.
+4. Arrête-toi si le nom du lot ou l’objet `apply` manque. Ne supprime jamais à la main un dossier de sortie. FS protège les lots incomplets, les anciens exports, les fichiers retouchés, les liens, les données inconnues et les destinations explicites. Un petit index et un justificatif restent sur le disque. Redemander un lot nettoyé peut en recréer les fichiers.
+5. Le budget est de 256 Mio de ressources par dossier de sortie FS avec 1 Gio libre à préserver sur le disque. Les ressources déjà présentes comptent. Les index sont mesurés séparément. FS rend la main entre deux éléments après 8 Mio reçus. Si `reason` vaut `storage-limit`, `disk-reserve` ou `scan-limit`, arrête le transfert. Vérifie le stockage et utilise `resume` uniquement après avoir libéré de l’espace. Évite les relances en boucle et le changement de dossier pour contourner la limite.
+
+Après 90 secondes d’inactivité, FS libère les références aux calques et suspend l’observation. Si `fs_changes` indique `reset`, relis la cible.
+
+## Les 20 outils
 
 La colonne terminal indique ce qui suit `node fs.mjs`. Les identifiants sont fictifs. L’option `--file` ou la variable `FS_FILE` cible le fichier connecté. Les options avec tiret deviennent des noms en camelCase en MCP, par exemple `--other-id` devient `otherId`.
 
@@ -60,6 +72,8 @@ La colonne terminal indique ce qui suit `node fs.mjs`. Les identifiants sont fic
 | `fs_preview` | `preview --id 12:34 --out ref.png` | Voir un rendu Figma récent. MCP retourne une image PNG directement, le terminal écrit un fichier. |
 | `fs_asset` | `asset --id 12:35 --format SVG` | Récupérer une ressource précise. En MCP, utiliser `save: true` pour écrire sur le disque du pont. |
 | `fs_pull` | `pull --job accueil --root 12:34 --batch 4` | Découvrir puis télécharger un lot avec reprise. |
+| `fs_storage` | `storage --job accueil-icones` | Mesurer le stockage et simuler le nettoyage. |
+| `fs_cleanup` | `cleanup --job accueil-icones` | Simuler ou appliquer un plan de nettoyage vérifié. |
 | `fs_compare` | `compare --id 12:34 --against rendu.png` | Rendre à nouveau la frame, mesurer les différences et localiser les corrections. |
 | `fs_changes` | `changes --since 7` | Relever les changements récents sur la page active. |
 | `fs_focus` | `focus --id 12:35` | Changer de page ou sélectionner et cadrer un calque si l’utilisateur a activé cette option. |
@@ -79,7 +93,7 @@ En MCP, le premier appel à `fs_pull` peut prendre les arguments suivants. Rempl
 - **Découverte par frame** — `root` inventorie les descendants. Le format automatique choisit l’image source pour un remplissage image, et généralement un SVG pour une icône. Vérifie les candidats avec `fs_assets`. Utilise `nested: true` si une ressource contient elle-même des éléments à extraire.
 - **Liste connue** — Utilise `ids` à la place de `root`, par exemple `{"job":"navigation","ids":["12:35","12:36"],"format":"SVG"}`. Un ID explicite convient aussi à une image ou une icône isolée. Avec une liste explicite, le format automatique produit un PNG. `IMAGE` donne le remplissage original sans recadrage. `PNG` rend l’apparence composée dans Figma. `SVG` vectorise les textes. `JSON` conserve une description bornée du calque.
 - **Reprise** — Attends la réponse de chaque appel. Traite `results` immédiatement. Si `complete` vaut `false`, récupère l’objet `next`, ajoute le même `file` et rappelle `fs_pull`. Continue si `moreToDiscover` est vrai, même sans résultats. Réduis `batch` pour les gros éléments. Si un même échec persiste, explique-le et choisis une ressource plus petite ou un autre format dans un nouveau lot.
-- **Figma hors ligne** — Si `paused` vaut `true`, attends `retryAfterMs` et vérifie la connexion de Figma. Réutilise ensuite `next` pour reprendre le même lot. Les éléments réussis sont conservés et la ressource interrompue reste en attente. Évite les relances en boucle. Pour `fs_overview`, garde la même source et reprends avec `nextCursor`.
+- **Figma hors ligne** — Si `reason` vaut `figma-unavailable`, attends `retryAfterMs` et vérifie la connexion de Figma. Réutilise ensuite `next` pour reprendre le même lot. Les éléments réussis sont conservés et la ressource interrompue reste en attente. Évite les relances en boucle. Pour `fs_overview`, garde la même source et reprends avec `nextCursor`.
 - **Interruption** — Après reconnexion, vérifie la maquette et utilise le nouveau `fileId`, le même répertoire et le même `job`. L’index est enregistré après chaque élément dans `jobs/<job>/index.json`. Un lot est associé au nom du fichier et à l’ID de sa première page. Donne des noms de lots distincts aux fichiers homonymes. Si la maquette est renommée ou si la première page change, ouvre un nouveau lot.
 - **Mise à jour** — Une fois le lot terminé, utilise `only` pour les calques connus qui ont changé ou `refresh` une seule fois pour refaire l’inventaire. Reprends avec `next`. Un résultat `updated` peut donner `previousPath` pour la comparaison. `verify` recherche les copies locales absentes ou altérées. `retry` remet les erreurs dans la file.
 
@@ -101,7 +115,7 @@ Avec son propre outil de capture, l’agent produit un PNG du rendu du code, cad
 Pour `fs_compare`, choisis une seule cible de comparaison.
 
 - **Chemin local** — Place le PNG dans le répertoire `output` renvoyé par `fs_files`. Passe son chemin relatif dans `against`. Le serveur MCP lit ce dossier sur la machine du pont.
-- **Client sans disque partagé** — Si le client sait fournir les octets de sa capture, il peut les transmettre en base64 dans `againstPng`, sans préfixe et jusqu’à 2 Mio après décodage. Le client effectue cet encodage par programme. Le PNG source fourni reste en mémoire. FS enregistre la différence sur le disque du pont et la renvoie en image à l’agent.
+- **Client sans disque partagé** — Si le client sait fournir les octets de sa capture, il peut les transmettre en base64 dans `againstPng`, sans préfixe et jusqu’à 2 Mio après décodage. Le client effectue cet encodage par programme. Le PNG source fourni reste en mémoire. FS renvoie l’image de différence en mémoire.
 - **Second calque Figma** — Passe son identifiant dans `otherId` pour comparer deux calques du même fichier directement.
 
 Exemple pour une capture locale dans le dossier du pont.

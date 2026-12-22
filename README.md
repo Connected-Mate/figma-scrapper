@@ -7,6 +7,8 @@ FS relie Figma Desktop aux agents de code via MCP ou le terminal. Ton agent lit 
 1. Copie le [prompt d’installation](https://connected-mate.github.io/figma-scrapper/#installation) dans ton agent local. Avec un terminal et le contrôle du bureau, il installe le plugin, connecte le fichier et vérifie que Figma répond.
 2. Sélectionne une frame dans Figma, puis donne le [deuxième prompt](https://connected-mate.github.io/figma-scrapper/#selection) à ton agent. FS se connecte automatiquement au lancement. Garde le plugin ouvert et utilise FR ou EN pour traduire tout le panneau. **Déconnecter** coupe l’accès.
 
+Le [prompt de nettoyage](https://connected-mate.github.io/figma-scrapper/#prompt-cleanup) complète le deuxième prompt. Les comparaisons MCP restent en mémoire par défaut et le dossier de sortie limite les ressources à 256 Mio.
+
 La connexion donne un accès en lecture au fichier choisi. Le cadrage est facultatif. La démonstration utilise un fichier fictif. Le site ne reçoit aucune donnée de ta maquette.
 
 ## English
@@ -15,6 +17,8 @@ FS connects Figma Desktop to coding agents over MCP or the command line. Agents 
 
 1. Paste the [setup prompt](https://connected-mate.github.io/figma-scrapper/en/#installation) into your local coding agent. With terminal and desktop control, it installs FS, connects your file and verifies that the plugin responds.
 2. Select a frame and give the [second prompt](https://connected-mate.github.io/figma-scrapper/en/#selection) to your agent. FS connects automatically when launched. Keep the plugin open. Use FR or EN to switch the whole panel. Disconnect to end access.
+
+The [cleanup prompt](https://connected-mate.github.io/figma-scrapper/en/#prompt-cleanup) is included in prompt 2. MCP comparisons stay in memory by default. FS allows up to 256 MiB of assets per output folder.
 
 FS grants read access to the chosen file. Changing the viewport is optional. The demo uses a sample file. This website receives no design data.
 

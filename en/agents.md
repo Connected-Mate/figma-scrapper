@@ -39,7 +39,19 @@ node fs.mjs node --id 12:34 --compact --depth 3 --limit 30
 node fs.mjs node --id 12:35 --depth 1
 ```
 
-## All 18 tools
+## Keep the Mac light
+
+Prompt 2 includes cleanup. Use [the standalone prompt](https://connected-mate.github.io/figma-scrapper/en/#prompt-cleanup), the MCP prompt `figma_cleanup` or `node fs.mjs cleanup-prompt --lang en` in the same agent conversation.
+
+1. Check `fs_storage` in the original output folder. Use compact reads first. MCP sheets, previews and comparisons stay in memory by default. Use `metrics: true` or `compare --metrics` for repeated checks. Use `save: true` only for a permanent MCP diff.
+2. Keep only the assets you need. For disposable copies use a fresh name and a few explicit IDs, for example `{"job":"home-icons","ids":["12:34","12:35"],"format":"SVG","temporary":true}`. Terminal preview, overview, asset, compare and pull accept `--temporary --job home-icons` without `--out`. Keep using the same output folder. Normal downloads remain permanent.
+3. Copy the useful files into the project. Verify the imports, tests and absence of references to temporary paths. Once finished, preview only this task’s completed jobs with `fs_storage({"job":"home-icons"})`. If the job is your own and no longer needed, pass its exact `apply` object to `fs_cleanup`. In the CLI use `storage --job home-icons` then `cleanup --job home-icons --apply --plan VALUE` using the returned plan. These local commands work offline. Report `removedFiles` and `releasedBytes`.
+4. No job name means no cleanup. No apply object means stop. Never manually delete an output directory. Incomplete jobs, legacy exports, edited or linked files, untracked data and explicit destinations are protected. A small job index and receipt remain. Asking to download a cleaned job again can recreate its files.
+5. The allowance is 256 MiB of assets per FS output folder with 1 GiB of disk space reserved. Existing assets count. Indexes are reported separately. FS yields between items after 8 MiB received. If `reason` is `storage-limit`, `disk-reserve` or `scan-limit`, stop. Recheck storage and use `resume` only after room is available. Do not retry in a loop or change folders to avoid the limit.
+
+After 90 seconds of inactivity FS releases layer references and pauses observation. If `fs_changes` reports `reset`, inspect the target again.
+
+## All 20 tools
 
 The terminal column follows `node fs.mjs`. Replace the sample IDs with your own. Select a session with `--file` or `FS_FILE`. Terminal flags use dashes. MCP uses camelCase, for example `--other-id` becomes `otherId`.
 
@@ -60,6 +72,8 @@ The terminal column follows `node fs.mjs`. Replace the sample IDs with your own.
 | `fs_preview` | `preview --id 12:34 --out ref.png` | Get a fresh Figma PNG. MCP sends the image directly. |
 | `fs_asset` | `asset --id 12:35 --format SVG` | Fetch one resource. Use `save: true` in MCP to save it on the bridge computer. |
 | `fs_pull` | `pull --job home --root 12:34 --batch 4` | Discover and download a resumable batch. |
+| `fs_storage` | `storage --job home-icons` | Check usage and preview disposable files. |
+| `fs_cleanup` | `cleanup --job home-icons` | Dry run, or apply a verified cleanup plan. |
 | `fs_compare` | `compare --id 12:34 --against render.png` | Render again and locate differences. |
 | `fs_changes` | `changes --since 7` | Read recent changes on the active page. |
 | `fs_focus` | `focus --id 12:35` | Switch page, select or zoom only with explicit viewport permission. |
@@ -74,8 +88,8 @@ Call `fs_context` with `jobs: true` before starting a job. Pass `nextJobCursor` 
 
 - **Discovery** uses `root` to scan descendants. Inspect candidates with `fs_assets`. Automatic mode prefers the original fill for an image and usually SVG for an icon. Use `nested: true` to include internal parts.
 - **Explicit lists** use `ids` instead of `root`. Automatic mode for explicit IDs uses PNG. IMAGE returns an original fill without cropping. PNG renders the composite appearance. SVG outlines text. JSON stores a bounded description.
-- **Resume** after each response by reading `results`. If `complete` is false, supply `next` with the same `file`. Continue even if a discovery pass returns no results. Reduce `batch` for large items. Investigate repeated errors and use another format or a smaller scope when needed.
-- **Figma offline** — When `paused` is true, respect `retryAfterMs` and check Figma connectivity. Then use `next` to resume the same job. Successful items are preserved and the interrupted item stays pending. Avoid continuous retries. For `fs_overview` keep the same source and follow `nextCursor`.
+- **Resume** after each response by reading `results`. If `complete` is false and `next` is available, supply `next` with the same `file`. Continue even if a discovery pass returns no results. Reduce `batch` for large items. Investigate repeated errors and use another format or a smaller scope when needed.
+- **Figma offline** — When `reason` is `figma-unavailable`, respect `retryAfterMs` and check Figma connectivity. Then use `next` to resume the same job. Successful items are preserved and the interrupted item stays pending. Avoid continuous retries. For `fs_overview` keep the same source and follow `nextCursor`.
 - **After interruption**, verify the file and resume the same job in the same folder with the new fileId. FS saves `jobs/<job>/index.json` after each item. Jobs match the file name and first page ID. Use distinct jobs for duplicates. Start a new job after renaming a file or changing its first page.
 - **Updates** use `only` after completion to refresh known IDs, or `refresh` once for a new inventory. Follow `next`. Updated items can include `previousPath`. Use `verify` to detect altered or missing copies and `retry` for failures.
 
@@ -97,7 +111,7 @@ Capture the implementation as a PNG with your own screenshot tool. Wait for font
 Choose exactly one target for `fs_compare`.
 
 - For `against`, put the PNG under the `output` returned by `fs_files` and provide its relative path.
-- For `againstPng`, send raw base64 programmatically, up to 2 MiB decoded. The source stays in memory. FS saves the difference image on the bridge computer and sends a preview to the client.
+- For `againstPng`, send raw base64 programmatically, up to 2 MiB decoded. The source stays in memory. FS returns the difference preview in memory.
 - Use `otherId` to compare against another layer in this file.
 
 ```js

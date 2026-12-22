@@ -1,12 +1,12 @@
-Prompt 1 · Install FS — Figma Scrapper 2.3.0 on this computer and connect my Figma Design file. Do the work yourself using the local terminal and Computer Use. Confirm a live plugin response before reporting success. Leave the design and project code untouched at this stage.
+Prompt 1 · Install FS — Figma Scrapper 2.4.0 on this computer and connect my Figma Design file. Do the work yourself using the local terminal and Computer Use. Confirm a live plugin response before reporting success. Leave the design and project code untouched at this stage.
 
 1. Use my chosen Figma file, or the active Design file if unambiguous. If necessary, ask which file I want. Check for Node.js 20+ and the Figma desktop app on macOS or Windows. Install missing prerequisites from https://nodejs.org/ and https://www.figma.com/downloads/ using approved installation methods. Open Figma Desktop. Leave sign-in and OS approvals to me.
 
-2. Use a permanent local folder, preferably Documents/FS-Figma-Scrapper/2.3.0 in my user profile. Get the standalone fs.mjs there over HTTPS. If an identical file already exists, reuse it. Preserve any different or edited files. Verify the SHA-256 against the exact value below before executing. Stop on mismatch.
+2. Use a permanent local folder, preferably Documents/FS-Figma-Scrapper/2.4.0 in my user profile. Get the standalone fs.mjs there over HTTPS. If an identical file already exists, reuse it. Preserve any different or edited files. Verify the SHA-256 against the exact value below before executing. Stop on mismatch.
 
-https://connected-mate.github.io/figma-scrapper/releases/2.3.0/fs.mjs
+https://connected-mate.github.io/figma-scrapper/releases/2.4.0/fs.mjs
 
-SHA-256  2afa0221a5e580b4d60df1c877e4465832477429d54a718ba8c7173189b7598e
+SHA-256  422f10914d6693e0ed6c1472e5ff7fdf2320163eaa73e2b45da8481076c13dda
 
 3. From that folder run node fs.mjs setup --lang en. It extracts the plugin and starts or joins the local bridge. Read the absolute manifest and launcher paths from its JSON. Keep the generated plugin folder on this device. If background processes are unavailable, leave node fs.mjs start running in a separate terminal session. Keep the launcher path for prompt 2.
 
@@ -14,6 +14,8 @@ SHA-256  2afa0221a5e580b4d60df1c877e4465832477429d54a718ba8c7173189b7598e
 
 5. Use Computer Use in Figma Desktop. In the chosen Design file, open Plugins > Development > Import plugin from manifest… and select the manifest returned by setup. On Mac, use Cmd+Shift+G in the file picker for the full path. Reuse an existing installation of this version. Launch FS — Figma Scrapper from Development. Keep the selection unchanged.
 
-6. I authorize connecting this file to FS for local read access. If this exact file is already connected, keep its session and proceed to verification. FS connects automatically on launch. Switch the whole panel to EN. If paused, click “Reconnect this file”. Do not enable viewport control. Run node fs.mjs files --lang en and node fs.mjs check --file FILE_ID --wait 15 --lang en with the actual connected fileId. Confirm ok=true and version 2.3.0. Keep the plugin and bridge running.
+6. I authorize connecting this file to FS for local read access. If this exact file is already connected, keep its session and proceed to verification. FS connects automatically on launch. Switch the whole panel to EN. If paused, click “Reconnect this file”. Do not enable viewport control. Run node fs.mjs files --lang en and node fs.mjs check --file FILE_ID --wait 15 --lang en with the actual connected fileId. Confirm ok=true and version 2.4.0. Keep the plugin and bridge running.
+
+7. Check local disk use with node fs.mjs storage --lang en. Keep the same output folder for the entire task. Use node fs.mjs cleanup-prompt --lang en at the end of the coding task. Never clean any existing jobs during setup.
 
 If desktop control is unavailable, complete all terminal steps and give me only the remaining clicks with the manifest path. Then verify the connection. When ready, ask me to select a frame and give you prompt 2 from https://connected-mate.github.io/figma-scrapper/en/#selection or node fs.mjs prompt --lang en. Wait for my request before coding.
