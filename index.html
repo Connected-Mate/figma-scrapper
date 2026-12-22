@@ -21,8 +21,8 @@
   <meta name="theme-color" content="#09171a">
   <link rel="icon" href="assets/icon.svg" type="image/svg+xml">
   <link rel="preload" href="assets/fonts/anton-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="style.css?v=931652bdf416">
-  <script defer src="site.js?v=931652bdf416"></script>
+  <link rel="stylesheet" href="style.css?v=b5fdd6290ed7">
+  <script defer src="site.js?v=b5fdd6290ed7"></script>
 </head>
 <body>
   <svg class="defs" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
@@ -43,11 +43,11 @@
     <header class="wrap">
       <a href="#accueil" class="brand" aria-label="FS — Figma Scrapper, accueil"><img src="assets/fs.svg" width="88" height="51" alt="FS"></a>
       <nav id="nav" aria-label="Navigation">
-        <a href="#installation">Les prompts</a><a href="#demo">Démo</a><a href="#contenu">Agents</a><a href="#faq">FAQ</a>
+        <a href="#installation">Installer le pont</a><a href="#demo">Démo</a><a href="#contenu">Agents</a><a href="#faq">FAQ</a>
       </nav>
       <div class="actions">
-        <a class="lang" href="en/?fsrev=931652bdf416" lang="en" hreflang="en" aria-label="English">EN</a>
-        <a class="nav-cta" href="#installation"><svg width="15" height="22" aria-hidden="true"><use href="#figma"/></svg>Installer FS</a>
+        <a class="lang" href="en/?fsrev=b5fdd6290ed7" lang="en" hreflang="en" aria-label="English">EN</a>
+        <a class="nav-cta" href="visual-check/fr/" aria-label="Visual Check · Comparer dans Figma sans agent"><svg width="15" height="22" aria-hidden="true"><use href="#figma"/></svg>Visual Check <span aria-hidden="true">↗</span></a>
         <button id="menu" aria-expanded="false" aria-controls="nav" aria-label="Menu"><i></i><i></i></button>
       </div>
     </header>
@@ -94,10 +94,14 @@
   </div>
   <section id="installation" class="section wrap">
     <div class="pitch">
-      <div class="kicker"><b>✳</b> Installation</div>
+      <div class="kicker"><b>✳</b> Installation du pont</div>
       <h2>Deux prompts.<br>Un agent.</h2>
       <p>Tu choisis la maquette. Ton agent s’occupe de l’installation, du code et des corrections.</p>
       <p class="note">Sur Mac ou Windows, utilise un agent qui peut lancer des commandes et contrôler ton bureau. Les connexions aux comptes et les autorisations du système restent entre tes mains.</p>
+      <a class="visual-link" href="visual-check/fr/">
+        <svg width="17" height="26" aria-hidden="true"><use href="#figma"/></svg>
+        <span>Comparer dans Figma sans agent<strong>Découvrir Visual Check <span aria-hidden="true">↗</span></strong></span>
+      </a>
     </div>
     <ol class="steps">
       <li><div>
@@ -158,21 +162,21 @@
         <div class="kicker"><b aria-hidden="true">✳</b> Démo vidéo <span> / 00:38</span></div>
         <h2 id="movie-title">FS en action.</h2>
       </div>
-      <a class="movie-lang" href="en/?fsrev=931652bdf416#demo" lang="en" hreflang="en" aria-label="Watch this video in English">EN</a>
+      <a class="movie-lang" href="en/?fsrev=b5fdd6290ed7#demo" lang="en" hreflang="en" aria-label="Watch this video in English">EN</a>
     </div>
     <div class="movie-screen">
       <video id="walkthrough" controls playsinline preload="none" width="1920" height="1080"
         poster="assets/video/fs-demo-fr.webp" aria-label="FS, de Figma au code sur la maquette de démonstration Arcade UI">
-        <source src="assets/video/fs-demo-fr.mp4?v=931652bdf416" type="video/mp4">
-        <track kind="captions" label="Français" srclang="fr" src="assets/video/fs-demo-fr.vtt?v=931652bdf416">
-        <track kind="captions" label="English" srclang="en" src="assets/video/fs-demo-en.vtt?v=931652bdf416">
-        <a href="assets/video/fs-demo-fr.mp4?v=931652bdf416">Voir la vidéo MP4</a>
+        <source src="assets/video/fs-demo-fr.mp4?v=b5fdd6290ed7" type="video/mp4">
+        <track kind="captions" label="Français" srclang="fr" src="assets/video/fs-demo-fr.vtt?v=b5fdd6290ed7">
+        <track kind="captions" label="English" srclang="en" src="assets/video/fs-demo-en.vtt?v=b5fdd6290ed7">
+        <a href="assets/video/fs-demo-fr.mp4?v=b5fdd6290ed7">Voir la vidéo MP4</a>
       </video>
       <button class="movie-go" type="button" aria-controls="walkthrough" aria-label="Lire la vidéo de démonstration" hidden>
         <svg aria-hidden="true" viewBox="0 0 42 46"><path d="M5 5Q5 0 10 3L39 20Q44 23 39 26L10 43Q5 46 5 41Z" fill="currentColor"/></svg>
       </button>
     </div>
-    <p class="movie-warning" role="status" hidden>La lecture intégrée est indisponible. <a href="assets/video/fs-demo-fr.mp4?v=931652bdf416">Ouvrir la vidéo MP4</a></p>
+    <p class="movie-warning" role="status" hidden>La lecture intégrée est indisponible. <a href="assets/video/fs-demo-fr.mp4?v=b5fdd6290ed7">Ouvrir la vidéo MP4</a></p>
     <div class="movie-steps" role="group" aria-label="Chapitres de la vidéo">
       <button type="button" data-seconds="4"><span>00:04</span>Connexion</button>
       <button type="button" data-seconds="10"><span>00:10</span>Sélection</button>
@@ -201,7 +205,7 @@
     </div>
     <div class="demo-wrap">
       <div class="window">
-        <iframe src="demo.html?v=931652bdf416" title="Démo interactive du pont FS sur Arcade UI" loading="lazy" width="408" height="624"></iframe>
+        <iframe src="demo.html?v=b5fdd6290ed7" title="Démo interactive du pont FS sur Arcade UI" loading="lazy" width="408" height="624"></iframe>
       </div>
     </div>
   </section>
@@ -212,6 +216,10 @@
         <h2>Des<br>questions&nbsp;?</h2>
       </div>
       <div class="questions">
+        <details><summary>Quel plugin choisir&nbsp;?</summary>
+          <p>Pour comparer deux calques ou une capture PNG dans Figma, utilise <a href="visual-check/fr/">FS — Visual Check</a>. Il fonctionne seul, sans agent ni installation locale.</p>
+          <p>Pour que ton agent lise les calques, récupère les ressources et corrige le code, installe <a href="#installation">le pont FS — Figma Scrapper</a> avec les deux prompts. Visual Check n’est pas requis.</p>
+        </details>
         <details><summary>Mon agent peut-il tout faire seul&nbsp;?</summary><p>Avec un terminal et le contrôle de ton bureau, il peut installer les outils, importer FS dans Figma Desktop et vérifier le pont. Tu gardes la main sur les validations du système, la connexion au compte et le choix du fichier. Sans contrôle de l’écran, il te guide pour les derniers clics.</p></details>
         <details><summary>Que contient le deuxième prompt&nbsp;?</summary><p>L’agent lit ta sélection directement dans Figma. Il vérifie la cible, récupère les ressources utiles et compare son travail avec le rendu de référence. Le site ne reçoit aucun contenu de ta maquette.</p></details>
         <details><summary>Puis-je changer d’agent en cours de route&nbsp;?</summary><p>Oui. Copie le prompt 2 sur cette page et donne-le à un autre agent sur le même ordinateur. Il peut retrouver le lanceur et réutiliser la connexion. Avec le même dossier de sortie, il retrouve les lots commencés et peut reprendre celui qui correspond à ta sélection.</p></details>
@@ -233,7 +241,7 @@
   <footer><div class="wrap"><a href="#accueil" class="brand" aria-label="Retour en haut"><img src="assets/fs.svg" width="82" height="46" alt="FS"></a><span>FS — Figma Scrapper · v2.4.1</span><a href="#accueil">Haut de page</a></div></footer>
   <div id="toast" class="toast" role="status" aria-live="polite" hidden></div>
   <dialog id="reader" aria-labelledby="reader-title">
-    <form method="dialog"><h3 id="reader-title">Prompt d’installation</h3><a id="reader-language" href="en/?fsrev=931652bdf416#prompt-1" lang="en" hreflang="en" aria-label="Read this prompt in English">EN</a><button value="close" aria-label="Fermer">×</button></form>
+    <form method="dialog"><h3 id="reader-title">Prompt d’installation</h3><a id="reader-language" href="en/?fsrev=b5fdd6290ed7#prompt-1" lang="en" hreflang="en" aria-label="Read this prompt in English">EN</a><button value="close" aria-label="Fermer">×</button></form>
     <p id="reader-note"></p>
     <textarea id="prompt-text" readonly spellcheck="false" aria-labelledby="reader-title"></textarea>
     <div class="step-actions"><button class="button" id="copy-in-reader"><svg aria-hidden="true"><use href="#copy"/></svg><span>Copier le prompt 1</span></button><button id="select-all" class="read">Tout sélectionner</button></div>

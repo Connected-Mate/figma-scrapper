@@ -2,6 +2,10 @@
 
 [Version française](https://connected-mate.github.io/figma-scrapper/) · [English](https://connected-mate.github.io/figma-scrapper/en/)
 
+**Comparer dans Figma sans agent** · [FS — Visual Check](https://connected-mate.github.io/figma-scrapper/visual-check/fr/) compare deux calques ou une maquette et un PNG. [Essaie l’exemple interactif](https://connected-mate.github.io/figma-scrapper/visual-check/fr/#sample) dans ton navigateur.
+
+## Connecter un agent à Figma
+
 FS relie Figma Desktop aux agents de code via MCP ou le terminal. Ton agent lit les calques, récupère les ressources par petits lots, reprend un transfert interrompu et compare le rendu du code à la maquette.
 
 1. Copie le [prompt d’installation](https://connected-mate.github.io/figma-scrapper/#installation) dans ton agent local. Avec un terminal et le contrôle du bureau, il installe le plugin, connecte le fichier et vérifie que Figma répond.
@@ -14,6 +18,10 @@ Le [prompt de nettoyage](https://connected-mate.github.io/figma-scrapper/#prompt
 La connexion donne un accès en lecture au fichier choisi. Le cadrage est facultatif. La démonstration utilise un fichier fictif. Le site ne reçoit aucune donnée de ta maquette.
 
 ## English
+
+**Compare in Figma without an agent** · [FS — Visual Check](https://connected-mate.github.io/figma-scrapper/visual-check/) compares two layers or a design and a PNG. [Try the interactive sample](https://connected-mate.github.io/figma-scrapper/visual-check/#sample) in your browser.
+
+### Connect a coding agent to Figma
 
 FS connects Figma Desktop to coding agents over MCP or the command line. Agents can inspect layers, retrieve assets in batches, resume transfers and compare their implementation with live Figma renders.
 

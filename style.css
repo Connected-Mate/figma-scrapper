@@ -29,6 +29,12 @@ nav a:hover,.try:hover,footer a:hover{color:var(--yellow)}
 .nav-cta,.button{border-radius:100px;font-weight:700;letter-spacing:-.034em;white-space:nowrap;justify-content:center;transition:background .22s,color .22s,transform .22s,box-shadow .22s}
 .nav-cta{padding:12px 22px;gap:12px;border:1px solid #fff9ee9e;line-height:1.25}
 .nav-cta:hover{background:#fffaf0;color:var(--ink)}
+.nav-cta span{font:500 1.04em/1 system-ui,sans-serif}
+.visual-link{display:inline-flex;align-items:center;gap:15px;max-width:100%;margin-top:1.55rem;padding:1.25rem 1rem .15rem 0;border-top:1px solid #14282d3d;color:#48595a;letter-spacing:-.02em}
+.visual-link svg{flex:none;padding:9px;width:42px;height:42px;background:#102527;border-radius:12px}
+.visual-link strong{display:block;color:var(--ink);font-size:1.08rem;line-height:1.45}
+.visual-link:hover strong{color:#1546b9;text-decoration:underline;text-underline-offset:.2em}
+.questions a{color:var(--green);text-decoration:underline;text-underline-offset:.2em}
 #menu{display:none}
 .hero{--size:min(10.65vw,176px);display:flex;position:relative;isolation:isolate;align-items:center;min-height:max(min(51.5vw,848px),min(100svh - 172px,62vw),605px);padding-block:clamp(3.8rem,5vw,6rem) clamp(5rem,6.6vw,7.8rem)}
 .copy{position:relative;z-index:2;width:56%;pointer-events:none}
@@ -320,7 +326,8 @@ dialog .step-actions{margin-top:1rem}
 #contenu a:focus-visible,#faq a:focus-visible,footer a:focus-visible{outline-color:var(--yellow)}
 @media(max-width:925px){.actions{gap:6px}.lang{padding-inline:6px}.step-actions{gap:14px}.code-foot{padding:1rem}}
 @media(max-width:760px){#installation{--size:clamp(3.35rem,11.3vw,6.6rem)}.steps li:before{margin-top:0}.steps li{padding-block:1.6rem}.where{font-size:.83rem}#installation .button,.step-actions .button{padding-inline:1.05rem;font-size:1rem}.read{font-size:1rem}}
-@media(max-width:380px){.lang{padding:8px 4px}.steps li{gap:12px}.nav-cta{padding-inline:10px}.step-actions{gap:16px}#menu{width:34px}}
+@media(max-width:380px){.lang{padding:8px 4px}.steps li{gap:12px}.nav-cta{padding-inline:10px;gap:6px}.step-actions{gap:16px}#menu{width:34px}.visual-link{font-size:.92rem;gap:10px;padding-right:0}}
+@media(max-width:348px){.nav-cta span{display:none}}
 
 /* Video and chapter controls */
 .cinema{--size:clamp(3.2rem,4.7vw,5.75rem);max-width:1180px;max-width:clamp(720px,177svh - 432px,1180px);padding-top:22px;margin-top:clamp(42px,5.4vw,85px)}
